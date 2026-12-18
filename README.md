@@ -1,6 +1,14 @@
-# MSME LoanGuard
+# MSME LoanGuard — Mainframe Loan Lifecycle & Risk Controls
+
+![COBOL](https://img.shields.io/badge/COBOL-IBM%20z%2FOS-1E40AF?style=for-the-badge) ![JCL](https://img.shields.io/badge/JCL-Batch%20processing-7C3AED?style=for-the-badge) ![React](https://img.shields.io/badge/React-CreditLens-087F8C?style=for-the-badge)
+
+[Architecture](#architecture-and-operating-status) · [Quick start](#quick-start-dashboard) · [Tests](#tests) · [Repository map](#repository-map)
 
 MSME LoanGuard is a modular loan-origination and servicing project that pairs an IBM z/OS batch-processing design with a React/TypeScript operations dashboard. Its functional scope is organized into five members, from application intake through portfolio controls.
+
+## Business problem
+
+MSME lending requires traceable processing of application, servicing, transaction reconciliation, early-warning and audit information. This academic project separates enterprise batch rules from a browser-based operational interface.
 
 ## What it covers
 
@@ -12,6 +20,35 @@ MSME LoanGuard is a modular loan-origination and servicing project that pairs an
 - **CreditLens dashboard:** a React 18 and TypeScript interface for viewing operational and batch information.
 
 ## Architecture and operating status
+
+```mermaid
+flowchart TD
+ A[Loan application and GST intake] --> M1[M1 Validation and underwriting]
+ M1 --> M2[M2 Servicing and repayment]
+ M2 --> M3[M3 GST reconciliation and supplier risk]
+ M3 --> M4[M4 Asset quality and early warning]
+ M4 --> M5[M5 Audit and controls]
+ M5 --> B[Batch reports and snapshots]
+ B -. Local demo or intended gateway .-> C[CreditLens dashboard]
+ M1 -. Rules and records .-> F[(Mainframe data)]
+ M2 -. Rules and records .-> F
+ M3 -. Rules and records .-> F
+ M4 -. Rules and records .-> F
+ M5 -. Audit evidence .-> F
+```
+
+The diagram illustrates the functional member sequence, not a verified live service topology. Refer to the project contract for precise inter-member interfaces.
+
+| Module | Inputs / operations | Outputs to review |
+| --- | --- | --- |
+| M1 | Applications, GST, underwriting controls | Validation and underwriting decisions |
+| M2 | Sanction and repayment records | Loan servicing and schedules |
+| M3 | Invoice and GST data | Reconciliation and supplier-risk outputs |
+| M4 | Loan performance and risk inputs | DPD, asset-quality classification and alerts |
+| M5 | Parameters and control evidence | Consolidated audit and reporting |
+
+**Technology layers:** COBOL for business rules, JCL for batch orchestration, REXX and PowerShell for supporting automation, and React/TypeScript/Zustand for dashboard presentation.
+
 
 The documented target architecture keeps authoritative financial rules, decisions, and persistence on the mainframe. The dashboard is a presentation layer; it must not be treated as a financial calculation engine.
 
@@ -70,6 +107,13 @@ Folder-specific notes: [mainframe/README.md](mainframe/README.md), [integration/
 - [Decisions and blockers](docs/DECISIONS_REQUIRED.md)
 - [Zowe connection guide](docs/ZOWE_CONNECTION_GUIDE.md)
 
-## GitHub repository
+## Project status
 
-The supplied GitHub repository, [`Umesh1411/Loanguard_Mainframe`](https://github.com/Umesh1411/Loanguard_Mainframe), is currently empty, so it cannot be cloned to obtain the project source. This checkout contains the project files and README documentation locally; it is not connected to a Git working tree.
+The source is now available in this repository. The dashboard, local integration adapters, batch source and captured evidence are included. Verify sample inputs, output logs and screenshots contain only authorized synthetic data before sharing publicly. The live mainframe integration, production security and deployment readiness are not established. Review member responsibilities before claiming individual ownership of team work.
+
+### Clone the repository
+
+```bash
+git clone https://github.com/Umesh1411/Loanguard_Mainframe.git
+cd Loanguard_Mainframe
+```
