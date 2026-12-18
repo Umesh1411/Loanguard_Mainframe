@@ -1,0 +1,28 @@
+1                   J E S 2  J O B  L O G  --  S Y S T E M  S 0 W 1  --  N O D E  S V S C J E S 2
+0
+ 12.20.25 JOB03821 ---- MONDAY,    09 NOV 2026 ----
+ 12.20.25 JOB03821  IRR010I  USERID Z72792   IS ASSIGNED TO THIS JOB.
+ 12.20.25 JOB03821  IEF677I WARNING MESSAGE(S) FOR JOB M3M4C09  ISSUED
+ 12.20.33 JOB03821  ICH70001I Z72792   LAST ACCESS AT 12:19:36 ON MONDAY, NOVEMBER 9, 2026
+ 12.20.33 JOB03821  $HASP373 M3M4C09  STARTED - INIT 1    - CLASS A        - SYS S0W1
+ 12.20.38 JOB03821  -                                      -----TIMINGS (MINS.)------                          -----PAGING COUNTS----
+ 12.20.38 JOB03821  -STEPNAME PROCSTEP    RC   EXCP   CONN       TCB       SRB  CLOCK          SERV  WORKLOAD  PAGE  SWAP   VIO SWAPS
+ 12.20.38 JOB03821  -M3AUDIT  COBOL       04  18396    301       .00       .00     .0            98  BATCH        0     0     0     0
+ 12.20.38 JOB03821  -M3AUDIT  LKED        00    359     37       .00       .00     .0            73  BATCH        0     0     0     0
+ 12.20.42 JOB03821  -DPDCLS   COBOL       00  18237    288       .00       .00     .0            86  BATCH        0     0     0     0
+ 12.20.43 JOB03821  -DPDCLS   LKED        00    337     36       .00       .00     .0            73  BATCH        0     0     0     0
+ 12.20.47 JOB03821  -PROVCAL  COBOL       00  18256    326       .00       .00     .0            83  BATCH        0     0     0     0
+ 12.20.48 JOB03821  -PROVCAL  LKED        00    355     38       .00       .00     .0            91  BATCH        0     0     0     0
+ 12.20.52 JOB03821  -EWSENG   COBOL       00  18208    288       .00       .00     .0            79  BATCH        0     0     0     0
+ 12.20.53 JOB03821  -EWSENG   LKED        00    350     37       .00       .00     .0            77  BATCH        0     0     0     0
+ 12.20.58 JOB03821  -ALRTMGR  COBOL       00  18262    306       .00       .00     .0           104  BATCH        0     0     0     0
+ 12.20.58 JOB03821  -ALRTMGR  LKED        00    342     36       .00       .00     .0            78  BATCH        0     0     0     0
+ 12.20.58 JOB03821  -M3M4C09  ENDED.  NAME-COMPILE M3M4 TEST    TOTAL TCB CPU TIME=      .00 TOTAL ELAPSED TIME=    .4
+ 12.20.58 JOB03821  $HASP395 M3M4C09  ENDED - RC=0004
+0------ JES2 JOB STATISTICS ------
+-  09 NOV 2026 JOB EXECUTION DATE
+-           24 CARDS READ
+-        3,485 SYSOUT PRINT RECORDS
+-            0 SYSOUT PUNCH RECORDS
+-          193 SYSOUT SPOOL KBYTES
+-         0.55 MINUTES EXECUTION TIME

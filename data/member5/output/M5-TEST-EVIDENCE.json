@@ -1,0 +1,37 @@
+{
+    "schemaVersion":  "1.0",
+    "executedAt":  "2026-11-13T02:12:11.9757642+05:30",
+    "passed":  7,
+    "failed":  0,
+    "status":  "PASS",
+    "testResults":  [
+                        {
+                            "test":  "Control preserves interim status",
+                            "result":  "PASS"
+                        },
+                        {
+                            "test":  "Production gate cannot be promoted by control report",
+                            "result":  "PASS"
+                        },
+                        {
+                            "test":  "Validated loans reconcile to classifications",
+                            "result":  "PASS"
+                        },
+                        {
+                            "test":  "Financial reconciliation remains blocked",
+                            "result":  "PASS"
+                        },
+                        {
+                            "test":  "Unapproved business policies remain visible",
+                            "result":  "PASS"
+                        },
+                        {
+                            "test":  "Classification mismatch raises control exception",
+                            "result":  "PASS"
+                        },
+                        {
+                            "test":  "Mismatch exception is identifiable",
+                            "result":  "PASS"
+                        }
+                    ]
+}

@@ -1,0 +1,362 @@
+1PP 5655-EC6 IBM Enterprise COBOL for z/OS  6.5.0 P260922                 Date 11/09/2026  Time 12:20:55   Page     1
+0Options in effect:
+  NOADATA
+    ADV
+    AFP(NOVOLATILE)
+    QUOTE
+    ARCH(11)
+    ARITH(COMPAT)
+  NOAWO
+  NOBLOCK0
+    BUFSIZE(4096)
+  NOCICS
+    CODEPAGE(1140)
+  NOCOMPILE(S)
+    CONDCOMP(NOSKIPSRC)
+  NOCOPYLOC
+  NOCOPYRIGHT
+  NOCURRENCY
+    DATA(31)
+    DBCS
+  NODECK
+  NODEFINE
+  NODIAGTRUNC
+    DISPSIGN(COMPAT)
+  NODLL
+  NODUMP
+  NODYNAM
+  NOEXIT
+  NOEXPORTALL
+  NOFASTSRT
+    FLAG(I,I)
+  NOFLAGSTD
+    HGPR(PRESERVE)
+  NOINITCHECK
+  NOINITIAL
+    INLINE
+    INTDATE(ANSI)
+  NOINVDATA
+  NOJAVAIOP
+    LANGUAGE(EN)
+    LINECOUNT(60)
+  NOLIST
+    LP(32)
+  NOLSACHECK
+  NOMAP
+    MAXPCF(100000)
+  NOMDECK
+  NONAME
+    NSYMBOL(NATIONAL)
+  NONUMBER
+  NONUMCHECK
+    NUMPROC(NOPFD)
+    OBJECT
+  NOOFFSET
+    OPTIMIZE(0)
+    OUTDD(SYSOUT)
+  NOPARMCHECK
+    PGMNAME(COMPAT)
+    QUALIFY(COMPAT)
+1PP 5655-EC6 IBM Enterprise COBOL for z/OS  6.5.0 P260922                 Date 11/09/2026  Time 12:20:55   Page     2
+0   RENT
+    RMODE(AUTO)
+  NORULES
+  NOSERVICE
+    SEQUENCE
+    SMARTBIN(NONAMES)
+    SOURCE(DEC)
+    SPACE(1)
+  NOSQL
+    SQLCCSID
+  NOSQLIMS
+  NOSSRANGE
+  NOSTGOPT
+    SUPPRESS
+  NOTERM
+  NOTEST(NODWARF,NOSOURCE,NOSEPARATE)
+  NOTHREAD
+    TRUNC(STD)
+    TUNE(11)
+  NOVBREF
+    VLR(STANDARD)
+    VSAMOPENFS(COMPAT)
+  NOWORD
+    XMLPARSE(XMLSS)
+    XREF(FULL)
+    ZWB
+1PP 5655-EC6 IBM Enterprise COBOL for z/OS  6.5.0 P260922       ALRTMGR   Date 11/09/2026  Time 12:20:55   Page     3
+   LineID  PL SL  ----+-*A-1-B--+----2----+----3----+----4----+----5----+----6----+----7-|--+----8 Map and Cross Reference
+0  000001                IDENTIFICATION DIVISION.
+   000002                PROGRAM-ID. ALRTMGR.
+   000003                ENVIRONMENT DIVISION.
+   000004                INPUT-OUTPUT SECTION.
+   000005                FILE-CONTROL.
+   000006                    SELECT ALERT-IN ASSIGN TO ALRTIN                                      20
+   000007                      ORGANIZATION IS SEQUENTIAL
+   000008                      FILE STATUS IS FS-IN.                                               29
+   000009                    SELECT POLICY-IN ASSIGN TO ALRTPOL                                    22
+   000010                      ORGANIZATION IS SEQUENTIAL
+   000011                      FILE STATUS IS FS-POLICY.                                           30
+   000012                    SELECT ALERT-OUT ASSIGN TO ALRTOUT                                    24
+   000013                      ORGANIZATION IS SEQUENTIAL
+   000014                      FILE STATUS IS FS-OUT.                                              31
+   000015                    SELECT ALERT-EXCP ASSIGN TO ALRTEXCP                                  26
+   000016                      ORGANIZATION IS SEQUENTIAL
+   000017                      FILE STATUS IS FS-EXCP.                                             32
+   000018                DATA DIVISION.
+   000019                FILE SECTION.
+   000020                FD ALERT-IN RECORDING MODE IS F.
+   000021                01 REC-ALERT-IN PIC X(512).
+   000022                FD POLICY-IN RECORDING MODE IS F.
+   000023                01 REC-POLICY-IN PIC X(512).
+   000024                FD ALERT-OUT RECORDING MODE IS F.
+   000025                01 REC-ALERT-OUT PIC X(512).
+   000026                FD ALERT-EXCP RECORDING MODE IS F.
+   000027                01 REC-ALERT-EXCP PIC X(512).
+   000028                WORKING-STORAGE SECTION.
+   000029                01 FS-IN PIC XX.
+   000030                01 FS-POLICY PIC XX.
+   000031                01 FS-OUT PIC XX.
+   000032                01 FS-EXCP PIC XX.
+   000033                01 WS-EOF PIC X VALUE "N".
+   000034                01 WS-I PIC 9(4) COMP.
+   000035                01 WS-POLICY-COUNT PIC 9(4) COMP VALUE 0.
+   000036                01 WS-EVENT-COUNT PIC 9(5) COMP VALUE 0.
+   000037                01 WS-ERROR-COUNT PIC 9(5) COMP VALUE 0.
+   000038                01 WS-POLICY-TABLE.
+   000039                   05 WS-POLICY-ENTRY OCCURS 100 TIMES.
+   000040                      10 WS-FROM-STATE PIC X(16).
+   000041                      10 WS-TO-STATE PIC X(16).
+   000042                      10 WS-ERROR-CODE PIC X(16).
+   000043                      10 WS-POLICY-VERSION PIC X(32).
+   000044                01 WS-EVENT-TABLE.
+   000045                   05 WS-EVENT-ID OCCURS 10000 TIMES PIC X(32).
+   000046                01 WS-FIELDS.
+   000047                   05 WS-F OCCURS 8 TIMES PIC X(80).
+   000048                01 WS-HIT PIC X.
+   000049                01 WS-ERROR PIC X(80).
+   000050                01 WS-OUT PIC X(512).
+   000051                PROCEDURE DIVISION.
+   000052                0000-MAIN.
+   000053                    OPEN INPUT POLICY-IN                                                  22
+   000054                    IF FS-POLICY NOT = "00"                                               30
+   000055      1                 DISPLAY "ALRTMGR: ALRTPOL OPEN FAILED "
+   000056      1                   FS-POLICY                                                       30
+   000057      1                 MOVE 8 TO RETURN-CODE                                             IMP IMP
+1PP 5655-EC6 IBM Enterprise COBOL for z/OS  6.5.0 P260922       ALRTMGR   Date 11/09/2026  Time 12:20:55   Page     4
+   LineID  PL SL  ----+-*A-1-B--+----2----+----3----+----4----+----5----+----6----+----7-|--+----8 Map and Cross Reference
+0  000058      1                 GOBACK
+   000059                    END-IF
+   000060                    PERFORM 1000-READ-POLICY                                              98
+   000061                    CLOSE POLICY-IN                                                       22
+   000062                    IF WS-POLICY-COUNT = 0                                                35
+   000063      1                 DISPLAY "ALRTMGR: NO TRANSITION POLICY"
+   000064      1                 MOVE 8 TO RETURN-CODE                                             IMP IMP
+   000065      1                 GOBACK
+   000066                    END-IF
+   000067                    OPEN INPUT ALERT-IN                                                   20
+   000068                    IF FS-IN NOT = "00"                                                   29
+   000069      1                 DISPLAY "ALRTMGR: ALRTIN OPEN FAILED " FS-IN                      29
+   000070      1                 MOVE 8 TO RETURN-CODE                                             IMP IMP
+   000071      1                 GOBACK
+   000072                    END-IF
+   000073                    OPEN OUTPUT ALERT-OUT ALERT-EXCP                                      24 26
+   000074                    IF FS-OUT NOT = "00" OR FS-EXCP NOT = "00"                            31 32
+   000075      1                 DISPLAY "ALRTMGR: OUTPUT OPEN FAILED"
+   000076      1                 MOVE 8 TO RETURN-CODE                                             IMP IMP
+   000077      1                 GOBACK
+   000078                    END-IF
+   000079                    MOVE "N" TO WS-EOF                                                    33
+   000080                    PERFORM UNTIL WS-EOF = "Y"                                            33
+   000081      1               READ ALERT-IN                                                       20
+   000082      2                 AT END MOVE "Y" TO WS-EOF                                         33
+   000083      1                 NOT AT END
+   000084      2                   IF REC-ALERT-IN NOT = SPACES                                    21 IMP
+   000085      3                     PERFORM 2000-CHECK-EVENT                                      126
+   000086      2                   END-IF
+   000087      1               END-READ
+   000088                    END-PERFORM
+   000089                    CLOSE ALERT-IN ALERT-OUT ALERT-EXCP                                   20 24 26
+   000090                    DISPLAY "ALRTMGR EVENTS=" WS-EVENT-COUNT                              36
+   000091                    DISPLAY "ALRTMGR EXCEPTIONS=" WS-ERROR-COUNT                          37
+   000092                    IF WS-ERROR-COUNT > 0                                                 37
+   000093      1                 MOVE 4 TO RETURN-CODE                                             IMP IMP
+   000094                    ELSE
+   000095      1                 MOVE 0 TO RETURN-CODE                                             IMP IMP
+   000096                    END-IF
+   000097                    GOBACK.
+   000098                1000-READ-POLICY.
+   000099                    MOVE "N" TO WS-EOF                                                    33
+   000100                    PERFORM UNTIL WS-EOF = "Y"                                            33
+   000101      1               READ POLICY-IN                                                      22
+   000102      2                 AT END MOVE "Y" TO WS-EOF                                         33
+   000103      1                 NOT AT END
+   000104      2                   IF REC-POLICY-IN NOT = SPACES                                   23 IMP
+   000105      3                     IF WS-POLICY-COUNT >= 100                                     35
+   000106      4                       DISPLAY "ALRTMGR: POLICY TABLE FULL"
+   000107      4                       MOVE 8 TO RETURN-CODE                                       IMP IMP
+   000108      4                       STOP RUN
+   000109      3                     END-IF
+   000110      3                     ADD 1 TO WS-POLICY-COUNT                                      35
+   000111      3                     MOVE SPACES TO WS-FIELDS                                      IMP 46
+   000112      3                     UNSTRING REC-POLICY-IN DELIMITED BY "|"                       23
+   000113      3                       INTO WS-F(1) WS-F(2) WS-F(3) WS-F(4)                        47 47 47 47
+   000114      3                     END-UNSTRING
+1PP 5655-EC6 IBM Enterprise COBOL for z/OS  6.5.0 P260922       ALRTMGR   Date 11/09/2026  Time 12:20:55   Page     5
+   LineID  PL SL  ----+-*A-1-B--+----2----+----3----+----4----+----5----+----6----+----7-|--+----8 Map and Cross Reference
+0  000115      3                     MOVE WS-F(1) TO                                               47
+   000116      3                       WS-FROM-STATE(WS-POLICY-COUNT)                              40 35
+   000117      3                     MOVE WS-F(2) TO                                               47
+   000118      3                       WS-TO-STATE(WS-POLICY-COUNT)                                41 35
+   000119      3                     MOVE WS-F(3) TO                                               47
+   000120      3                       WS-ERROR-CODE(WS-POLICY-COUNT)                              42 35
+   000121      3                     MOVE WS-F(4) TO                                               47
+   000122      3                       WS-POLICY-VERSION(WS-POLICY-COUNT)                          43 35
+   000123      2                   END-IF
+   000124      1               END-READ
+   000125                    END-PERFORM.
+   000126                2000-CHECK-EVENT.
+   000127                    ADD 1 TO WS-EVENT-COUNT                                               36
+   000128                    IF WS-EVENT-COUNT > 10000                                             36
+   000129      1                 DISPLAY "ALRTMGR: EVENT TABLE FULL"
+   000130      1                 MOVE 8 TO RETURN-CODE                                             IMP IMP
+   000131      1                 STOP RUN
+   000132                    END-IF
+   000133                    MOVE SPACES TO WS-FIELDS WS-ERROR                                     IMP 46 49
+   000134                    UNSTRING REC-ALERT-IN DELIMITED BY "|"                                21
+   000135                      INTO WS-F(1) WS-F(2) WS-F(3) WS-F(4)                                47 47 47 47
+   000136                           WS-F(5) WS-F(6) WS-F(7) WS-F(8)                                47 47 47 47
+   000137                    END-UNSTRING
+   000138                    MOVE "N" TO WS-HIT                                                    48
+   000139                    PERFORM VARYING WS-I FROM 1 BY 1                                      34
+   000140                      UNTIL WS-I >= WS-EVENT-COUNT                                        34 36
+   000141      1                 IF WS-EVENT-ID(WS-I) = WS-F(1)                                    45 34 47
+   000142      2                     MOVE "DUPLICATE_EVENT_ID" TO WS-ERROR                         49
+   000143      2                     EXIT PERFORM
+   000144      1                 END-IF
+   000145                    END-PERFORM
+   000146                    MOVE WS-F(1) TO WS-EVENT-ID(WS-EVENT-COUNT)                           47 45 36
+   000147                    IF WS-ERROR = SPACES AND                                              49 IMP
+   000148                       (WS-F(1) = SPACES OR WS-F(2) = SPACES)                             47 IMP 47 IMP
+   000149      1                 MOVE "MISSING_EVENT_OR_ALERT_ID" TO WS-ERROR                      49
+   000150                    END-IF
+   000151                    IF WS-ERROR = SPACES AND                                              49 IMP
+   000152                       WS-F(7)(1:8) IS NOT NUMERIC                                        47
+   000153      1                 MOVE "INVALID_EVENT_DATE_YYYYMMDD" TO WS-ERROR                    49
+   000154                    END-IF
+   000155                    IF WS-ERROR = SPACES AND                                              49 IMP
+   000156                       (WS-F(8) = SPACES OR WS-F(3) = SPACES)                             47 IMP 47 IMP
+   000157      1                 MOVE "MISSING_LOAN_OR_POLICY_VERSION" TO WS-ERROR                 49
+   000158                    END-IF
+   000159                    IF WS-ERROR = SPACES                                                  49 IMP
+   000160      1               PERFORM VARYING WS-I FROM 1 BY 1                                    34
+   000161      1                 UNTIL WS-I > WS-POLICY-COUNT                                      34 35
+   000162      2                   IF WS-FROM-STATE(WS-I) = WS-F(5) AND                            40 34 47
+   000163      2                      WS-TO-STATE(WS-I) = WS-F(6)                                  41 34 47
+   000164      3                     MOVE "Y" TO WS-HIT                                            48
+   000165      3                     EXIT PERFORM
+   000166      2                   END-IF
+   000167      1               END-PERFORM
+   000168      1               IF WS-HIT = "N"                                                     48
+   000169      2                 MOVE "INVALID_ALERT_TRANSITION" TO WS-ERROR                       49
+   000170      2                 PERFORM VARYING WS-I FROM 1 BY 1                                  34
+   000171      2                   UNTIL WS-I > WS-POLICY-COUNT                                    34 35
+1PP 5655-EC6 IBM Enterprise COBOL for z/OS  6.5.0 P260922       ALRTMGR   Date 11/09/2026  Time 12:20:55   Page     6
+   LineID  PL SL  ----+-*A-1-B--+----2----+----3----+----4----+----5----+----6----+----7-|--+----8 Map and Cross Reference
+0  000172      3                     IF WS-FROM-STATE(WS-I) = WS-F(5) AND                          40 34 47
+   000173      3                        WS-ERROR-CODE(WS-I) NOT = SPACES                           42 34 IMP
+   000174      4                       MOVE WS-ERROR-CODE(WS-I) TO WS-ERROR                        42 34 49
+   000175      4                       EXIT PERFORM
+   000176      3                     END-IF
+   000177      2                 END-PERFORM
+   000178      1               END-IF
+   000179                    END-IF
+   000180                    IF WS-ERROR NOT = SPACES                                              49 IMP
+   000181      1                 ADD 1 TO WS-ERROR-COUNT                                           37
+   000182      1                 MOVE SPACES TO REC-ALERT-EXCP                                     IMP 27
+   000183      1                 STRING FUNCTION TRIM(WS-F(1)) "|"                                 IFN 47
+   000184      1                   FUNCTION TRIM(WS-ERROR) "|"                                     IFN 49
+   000185      1                   FUNCTION TRIM(WS-F(8))                                          IFN 47
+   000186      1                   DELIMITED BY SIZE INTO REC-ALERT-EXCP                           27
+   000187      1                 END-STRING
+   000188      1                 WRITE REC-ALERT-EXCP                                              27
+   000189                    ELSE
+   000190      1                 MOVE SPACES TO WS-OUT                                             IMP 50
+   000191      1                 STRING FUNCTION TRIM(WS-F(1)) "|"                                 IFN 47
+   000192      1                   FUNCTION TRIM(WS-F(2)) "|"                                      IFN 47
+   000193      1                   FUNCTION TRIM(WS-F(3)) "|"                                      IFN 47
+   000194      1                   FUNCTION TRIM(WS-F(4)) "|"                                      IFN 47
+   000195      1                   FUNCTION TRIM(WS-F(5)) "|"                                      IFN 47
+   000196      1                   FUNCTION TRIM(WS-F(6)) "|"                                      IFN 47
+   000197      1                   FUNCTION TRIM(WS-F(7)) "|"                                      IFN 47
+   000198      1                   FUNCTION TRIM(WS-F(8))                                          IFN 47
+   000199      1                   DELIMITED BY SIZE INTO WS-OUT                                   50
+   000200      1                 END-STRING
+   000201      1                 MOVE WS-OUT TO REC-ALERT-OUT                                      50 25
+   000202      1                 WRITE REC-ALERT-OUT                                               25
+   000203                    END-IF.
+1PP 5655-EC6 IBM Enterprise COBOL for z/OS  6.5.0 P260922       ALRTMGR   Date 11/09/2026  Time 12:20:55   Page     7
+0An "M" preceding a data-name reference indicates that the data-name is modified by this reference.
+
+  Defined   Cross-reference of data names   References
+
+       26   ALERT-EXCP . . . . . . . . . .  15 73 89
+       20   ALERT-IN . . . . . . . . . . .  6 67 81 89
+       24   ALERT-OUT. . . . . . . . . . .  12 73 89
+       32   FS-EXCP. . . . . . . . . . . .  17 74
+       29   FS-IN. . . . . . . . . . . . .  8 68 69
+       31   FS-OUT . . . . . . . . . . . .  14 74
+       30   FS-POLICY. . . . . . . . . . .  11 54 56
+       22   POLICY-IN. . . . . . . . . . .  9 53 61 101
+       27   REC-ALERT-EXCP . . . . . . . .  M182 M186 188
+       21   REC-ALERT-IN . . . . . . . . .  84 134
+       25   REC-ALERT-OUT. . . . . . . . .  M201 202
+       23   REC-POLICY-IN. . . . . . . . .  104 112
+        0   RETURN-CODE. . . . . . . . . .  57 M57 64 M64 70 M70 76 M76 93 M93 95 M95 107 M107 130 M130
+       33   WS-EOF . . . . . . . . . . . .  M79 80 M82 M99 100 M102
+       49   WS-ERROR . . . . . . . . . . .  M133 M142 147 M149 151 M153 155 M157 159 M169 M174 180 184
+       42   WS-ERROR-CODE. . . . . . . . .  M120 173 174
+       37   WS-ERROR-COUNT . . . . . . . .  91 92 M181
+       36   WS-EVENT-COUNT . . . . . . . .  90 M127 128 140 146
+       45   WS-EVENT-ID. . . . . . . . . .  141 M146
+       44   WS-EVENT-TABLE
+       47   WS-F . . . . . . . . . . . . .  M113 M113 M113 M113 115 117 119 121 M135 M135 M135 M135 M136 M136 M136 M136 141
+                                            146 148 148 152 156 156 162 163 172 183 185 191 192 193 194 195 196 197 198
+       46   WS-FIELDS. . . . . . . . . . .  M111 M133
+       40   WS-FROM-STATE. . . . . . . . .  M116 162 172
+       48   WS-HIT . . . . . . . . . . . .  M138 M164 168
+       34   WS-I . . . . . . . . . . . . .  M139 140 141 M160 161 162 163 M170 171 172 173 174
+       50   WS-OUT . . . . . . . . . . . .  M190 M199 201
+       35   WS-POLICY-COUNT. . . . . . . .  62 105 M110 116 118 120 122 161 171
+       39   WS-POLICY-ENTRY
+       38   WS-POLICY-TABLE
+       43   WS-POLICY-VERSION. . . . . . .  M122
+       41   WS-TO-STATE. . . . . . . . . .  M118 163
+1PP 5655-EC6 IBM Enterprise COBOL for z/OS  6.5.0 P260922       ALRTMGR   Date 11/09/2026  Time 12:20:55   Page     8
+0Context usage is indicated by the letter preceding a procedure-name reference.
+ These letters and their meanings are:
+     A = ALTER (procedure-name)
+     D = GO TO (procedure-name) DEPENDING ON
+     E = End of range of (PERFORM) through (procedure-name)
+     G = GO TO (procedure-name)
+     P = PERFORM (procedure-name)
+     T = (ALTER) TO PROCEED TO (procedure-name)
+     U = USE FOR DEBUGGING (procedure-name)
+
+  Defined   Cross-reference of procedures   References
+
+       52   0000-MAIN
+       98   1000-READ-POLICY . . . . . . .  P60
+      126   2000-CHECK-EVENT . . . . . . .  P85
+1PP 5655-EC6 IBM Enterprise COBOL for z/OS  6.5.0 P260922       ALRTMGR   Date 11/09/2026  Time 12:20:55   Page     9
+0 Defined   Cross-reference of programs     References
+
+        2   ALRTMGR
+-* Statistics for COBOL program ALRTMGR:
+ *    Source records = 203
+ *    Data Division statements = 26
+ *    Procedure Division statements = 89
+ *    Generated COBOL statements = 0
+ *    Program complexity factor = 90
+0End of compilation 1,  program ALRTMGR,  no statements flagged.
+0Return code 0

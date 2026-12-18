@@ -1,0 +1,16 @@
+{
+    "schemaVersion":  "1.1",
+    "asOfDate":  "2026-11-04",
+    "status":  "PASS_WITH_BLOCKED_GATES",
+    "member3ValidationStatus":  "PASS",
+    "member3FinancialReconciliation":  "BLOCKED_UNAPPROVED_TRANSACTION_SEMANTICS",
+    "member4Status":  "PASS_WITH_BLOCKED_POLICIES",
+    "member3OutputDirectory":  "data/member3/output",
+    "member4OutputDirectory":  "data/member4/output",
+    "member2InputsModified":  false,
+    "execution":  {
+                      "layer":  "LOCAL",
+                      "submittedZosJobs":  false
+                  },
+    "mainframeEvidencePath":  "data/member3/output/zowe/T261109A/"
+}

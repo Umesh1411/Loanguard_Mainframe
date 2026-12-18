@@ -1,0 +1,22 @@
+{
+    "schemaVersion":  "1.0",
+    "member":  "4",
+    "status":  "PASS_WITH_BLOCKED_POLICIES",
+    "asOfDate":  "2026-11-04",
+    "member3Status":  "PASS",
+    "inputLoanCount":  169,
+    "classificationCount":  169,
+    "provisionCount":  169,
+    "ewsScoreCount":  0,
+    "alertEventCount":  0,
+    "exceptionCount":  0,
+    "blockedItems":  [
+                         "Provision policy is missing or does not define this asset class.",
+                         "EWS score generation is blocked: the approved indicator set/weights are unavailable and no externally approved scores were supplied.",
+                         "Alert transitions are blocked: approved transition rules, error convention, and event history were not supplied."
+                     ],
+    "dpdSource":  "Member 2 loan-master DPD field; not recalculated from schedules",
+    "npaCureRule":  "BLOCKED_NO_APPROVED_CLEARANCE_EVIDENCE",
+    "provisioningPolicyVersion":  "",
+    "alertStatus":  "BLOCKED_NO_APPROVED_ALERT_POLICY"
+}

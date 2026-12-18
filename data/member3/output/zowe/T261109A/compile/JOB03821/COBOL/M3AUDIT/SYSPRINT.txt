@@ -1,0 +1,622 @@
+1PP 5655-EC6 IBM Enterprise COBOL for z/OS  6.5.0 P260922                 Date 11/09/2026  Time 12:20:35   Page     1
+0Options in effect:
+  NOADATA
+    ADV
+    AFP(NOVOLATILE)
+    QUOTE
+    ARCH(11)
+    ARITH(COMPAT)
+  NOAWO
+  NOBLOCK0
+    BUFSIZE(4096)
+  NOCICS
+    CODEPAGE(1140)
+  NOCOMPILE(S)
+    CONDCOMP(NOSKIPSRC)
+  NOCOPYLOC
+  NOCOPYRIGHT
+  NOCURRENCY
+    DATA(31)
+    DBCS
+  NODECK
+  NODEFINE
+  NODIAGTRUNC
+    DISPSIGN(COMPAT)
+  NODLL
+  NODUMP
+  NODYNAM
+  NOEXIT
+  NOEXPORTALL
+  NOFASTSRT
+    FLAG(I,I)
+  NOFLAGSTD
+    HGPR(PRESERVE)
+  NOINITCHECK
+  NOINITIAL
+    INLINE
+    INTDATE(ANSI)
+  NOINVDATA
+  NOJAVAIOP
+    LANGUAGE(EN)
+    LINECOUNT(60)
+  NOLIST
+    LP(32)
+  NOLSACHECK
+  NOMAP
+    MAXPCF(100000)
+  NOMDECK
+  NONAME
+    NSYMBOL(NATIONAL)
+  NONUMBER
+  NONUMCHECK
+    NUMPROC(NOPFD)
+    OBJECT
+  NOOFFSET
+    OPTIMIZE(0)
+    OUTDD(SYSOUT)
+  NOPARMCHECK
+    PGMNAME(COMPAT)
+    QUALIFY(COMPAT)
+1PP 5655-EC6 IBM Enterprise COBOL for z/OS  6.5.0 P260922                 Date 11/09/2026  Time 12:20:35   Page     2
+0   RENT
+    RMODE(AUTO)
+  NORULES
+  NOSERVICE
+    SEQUENCE
+    SMARTBIN(NONAMES)
+    SOURCE(DEC)
+    SPACE(1)
+  NOSQL
+    SQLCCSID
+  NOSQLIMS
+  NOSSRANGE
+  NOSTGOPT
+    SUPPRESS
+  NOTERM
+  NOTEST(NODWARF,NOSOURCE,NOSEPARATE)
+  NOTHREAD
+    TRUNC(STD)
+    TUNE(11)
+  NOVBREF
+    VLR(STANDARD)
+    VSAMOPENFS(COMPAT)
+  NOWORD
+    XMLPARSE(XMLSS)
+    XREF(FULL)
+    ZWB
+1PP 5655-EC6 IBM Enterprise COBOL for z/OS  6.5.0 P260922       M3AUDIT   Date 11/09/2026  Time 12:20:35   Page     3
+   LineID  PL SL  ----+-*A-1-B--+----2----+----3----+----4----+----5----+----6----+----7-|--+----8 Map and Cross Reference
+0  000001                IDENTIFICATION DIVISION.
+   000002                PROGRAM-ID. M3AUDIT.
+   000003                ENVIRONMENT DIVISION.
+   000004                INPUT-OUTPUT SECTION.
+   000005                FILE-CONTROL.
+   000006                    SELECT LOAN-IN ASSIGN TO LOANMST                                      29
+   000007                      ORGANIZATION IS SEQUENTIAL
+   000008                      FILE STATUS IS FS-LOAN.                                             51
+   000009                    SELECT TXN-IN ASSIGN TO LOANTXN                                       32
+   000010                      ORGANIZATION IS SEQUENTIAL
+   000011                      FILE STATUS IS FS-TXN.                                              52
+   000012                    SELECT SCHED-IN ASSIGN TO SCHEDULE                                    35
+   000013                      ORGANIZATION IS SEQUENTIAL
+   000014                      FILE STATUS IS FS-SCHED.                                            53
+   000015                    SELECT DISB-IN ASSIGN TO DISBEXCP                                     38
+   000016                      ORGANIZATION IS SEQUENTIAL
+   000017                      FILE STATUS IS FS-DISB.                                             54
+   000018                    SELECT LOAN-OUT ASSIGN TO LOANQ                                       41
+   000019                      ORGANIZATION IS SEQUENTIAL
+   000020                      FILE STATUS IS FS-LOAN-OUT.                                         55
+   000021                    SELECT EXCP-OUT ASSIGN TO M3EXCP                                      44
+   000022                      ORGANIZATION IS SEQUENTIAL
+   000023                      FILE STATUS IS FS-EXCP.                                             56
+   000024                    SELECT SUMMARY-OUT ASSIGN TO M3SUM                                    47
+   000025                      ORGANIZATION IS SEQUENTIAL
+   000026                      FILE STATUS IS FS-SUM.                                              57
+   000027                DATA DIVISION.
+   000028                FILE SECTION.
+   000029                FD  LOAN-IN
+   000030                    RECORDING MODE IS F.
+   000031                01  REC-LOAN-IN                 PIC X(512).
+   000032                FD  TXN-IN
+   000033                    RECORDING MODE IS F.
+   000034                01  REC-TXN-IN                  PIC X(512).
+   000035                FD  SCHED-IN
+   000036                    RECORDING MODE IS F.
+   000037                01  REC-SCHED-IN                PIC X(512).
+   000038                FD  DISB-IN
+   000039                    RECORDING MODE IS F.
+   000040                01  REC-DISB-IN                 PIC X(512).
+   000041                FD  LOAN-OUT
+   000042                    RECORDING MODE IS F.
+   000043                01  REC-LOAN-OUT                PIC X(512).
+   000044                FD  EXCP-OUT
+   000045                    RECORDING MODE IS F.
+   000046                01  REC-EXCP-OUT                PIC X(512).
+   000047                FD  SUMMARY-OUT
+   000048                    RECORDING MODE IS F.
+   000049                01  REC-SUMMARY-OUT             PIC X(512).
+   000050                WORKING-STORAGE SECTION.
+   000051                01  FS-LOAN                     PIC XX.
+   000052                01  FS-TXN                      PIC XX.
+   000053                01  FS-SCHED                    PIC XX.
+   000054                01  FS-DISB                     PIC XX.
+   000055                01  FS-LOAN-OUT                 PIC XX.
+   000056                01  FS-EXCP                     PIC XX.
+   000057                01  FS-SUM                      PIC XX.
+1PP 5655-EC6 IBM Enterprise COBOL for z/OS  6.5.0 P260922       M3AUDIT   Date 11/09/2026  Time 12:20:35   Page     4
+   LineID  PL SL  ----+-*A-1-B--+----2----+----3----+----4----+----5----+----6----+----7-|--+----8 Map and Cross Reference
+0  000058                01  WS-EOF                      PIC X VALUE "N".
+   000059                01  WS-I                        PIC 9(5) COMP.
+   000060                01  WS-J                        PIC 9(5) COMP.
+   000061                01  WS-DELIMS                   PIC 9(4) COMP.
+   000062                01  WS-LOAN-COUNT               PIC 9(5) COMP-5 VALUE 0.
+   000063                01  WS-TXN-COUNT                PIC 9(5) COMP-5 VALUE 0.
+   000064                01  WS-SCHED-COUNT              PIC 9(5) COMP-5 VALUE 0.
+   000065                01  WS-DISB-COUNT               PIC 9(5) COMP-5 VALUE 0.
+   000066                01  WS-EXCP-COUNT               PIC 9(5) COMP-5 VALUE 0.
+   000067                01  WS-LOAN-NUM                 PIC 9(5).
+   000068                01  WS-TXN-NUM                  PIC 9(5).
+   000069                01  WS-SCHED-NUM                PIC 9(5).
+   000070                01  WS-DISB-NUM                 PIC 9(5).
+   000071                01  WS-EXCP-NUM                 PIC 9(5).
+   000072                01  WS-FIELDS.
+   000073                    05 WS-FIELD OCCURS 26 TIMES PIC X(80).
+   000074                01  WS-LOAN-TABLE.
+   000075                    05 WS-LOAN-ENTRY OCCURS 1000 TIMES.
+   000076                       10 WS-LOAN-ID            PIC X(10).
+   000077                       10 WS-LOAN-VALID         PIC X.
+   000078                       10 WS-LOAN-RAW           PIC X(512).
+   000079                01  WS-TXN-TABLE.
+   000080                    05 WS-TXN-ENTRY OCCURS 10000 TIMES PIC X(13).
+   000081                01  WS-SCHED-TABLE.
+   000082                    05 WS-SCHED-ENTRY OCCURS 20000 TIMES.
+   000083                       10 WS-SCHED-LOAN         PIC X(10).
+   000084                       10 WS-SCHED-INST         PIC X(3).
+   000085                01  WS-SOURCE                   PIC X(12).
+   000086                01  WS-KEY                      PIC X(40).
+   000087                01  WS-CODE                     PIC X(32).
+   000088                01  WS-DETAIL                   PIC X(80).
+   000089                01  WS-OUT-TEXT                 PIC X(512).
+   000090                01  WS-HIT                      PIC X.
+   000091                01  WS-STATUS-TEXT              PIC X(8).
+   000092                PROCEDURE DIVISION.
+   000093                0000-MAIN.
+   000094                    OPEN OUTPUT LOAN-OUT EXCP-OUT SUMMARY-OUT                             41 44 47
+   000095                    IF FS-LOAN-OUT NOT = "00" OR FS-EXCP NOT = "00"                       55 56
+   000096                      OR FS-SUM NOT = "00"                                                57
+   000097      1                 DISPLAY "M3AUDIT: OUTPUT OPEN FAILED"
+   000098      1                 MOVE 8 TO RETURN-CODE                                             IMP IMP
+   000099      1                 GOBACK
+   000100                    END-IF
+   000101                    OPEN INPUT LOAN-IN                                                    29
+   000102                    IF FS-LOAN NOT = "00"                                                 51
+   000103      1                 DISPLAY "M3AUDIT: LOANMST OPEN FAILED " FS-LOAN                   51
+   000104      1                 MOVE 8 TO RETURN-CODE                                             IMP IMP
+   000105      1                 GOBACK
+   000106                    END-IF
+   000107                    OPEN INPUT TXN-IN                                                     32
+   000108                    IF FS-TXN NOT = "00"                                                  52
+   000109      1                 DISPLAY "M3AUDIT: LOANTXN OPEN FAILED " FS-TXN                    52
+   000110      1                 MOVE 8 TO RETURN-CODE                                             IMP IMP
+   000111      1                 GOBACK
+   000112                    END-IF
+   000113                    OPEN INPUT SCHED-IN                                                   35
+   000114                    IF FS-SCHED NOT = "00"                                                53
+1PP 5655-EC6 IBM Enterprise COBOL for z/OS  6.5.0 P260922       M3AUDIT   Date 11/09/2026  Time 12:20:35   Page     5
+   LineID  PL SL  ----+-*A-1-B--+----2----+----3----+----4----+----5----+----6----+----7-|--+----8 Map and Cross Reference
+0  000115      1                 DISPLAY "M3AUDIT: SCHEDULE OPEN FAILED " FS-SCHED                 53
+   000116      1                 MOVE 8 TO RETURN-CODE                                             IMP IMP
+   000117      1                 GOBACK
+   000118                    END-IF
+   000119                    OPEN INPUT DISB-IN                                                    38
+   000120                    IF FS-DISB NOT = "00"                                                 54
+   000121      1                 DISPLAY "M3AUDIT: DISBEXCP OPEN FAILED " FS-DISB                  54
+   000122      1                 MOVE 8 TO RETURN-CODE                                             IMP IMP
+   000123      1                 GOBACK
+   000124                    END-IF
+   000125                    PERFORM 1000-READ-LOANS                                               144
+   000126                    PERFORM 2000-READ-TRANSACTIONS                                        214
+   000127                    PERFORM 3000-READ-SCHEDULES                                           283
+   000128                    PERFORM 4000-COUNT-DISB-EXCEPTIONS                                    357
+   000129                    PERFORM 5000-WRITE-VALID-LOANS                                        368
+   000130                    PERFORM 6000-WRITE-SUMMARY                                            376
+   000131                    CLOSE LOAN-IN TXN-IN SCHED-IN DISB-IN                                 29 32 35 38
+   000132                    CLOSE LOAN-OUT EXCP-OUT SUMMARY-OUT                                   41 44 47
+   000133                    DISPLAY "M3AUDIT LOANS=" WS-LOAN-COUNT                                62
+   000134                    DISPLAY "M3AUDIT TXNS=" WS-TXN-COUNT                                  63
+   000135                    DISPLAY "M3AUDIT SCHEDULES=" WS-SCHED-COUNT                           64
+   000136                    DISPLAY "M3AUDIT DISB-EXCEPTIONS=" WS-DISB-COUNT                      65
+   000137                    DISPLAY "M3AUDIT EXCEPTIONS=" WS-EXCP-COUNT                           66
+   000138                    IF WS-EXCP-COUNT > 0                                                  66
+   000139      1                 MOVE 4 TO RETURN-CODE                                             IMP IMP
+   000140                    ELSE
+   000141      1                 MOVE 0 TO RETURN-CODE                                             IMP IMP
+   000142                    END-IF
+   000143                    GOBACK.
+   000144                1000-READ-LOANS.
+   000145                    MOVE "N" TO WS-EOF                                                    58
+   000146                    PERFORM UNTIL WS-EOF = "Y"                                            58
+   000147      1                 READ LOAN-IN                                                      29
+   000148      2                   AT END MOVE "Y" TO WS-EOF                                       58
+   000149      1                   NOT AT END
+   000150      2                     IF REC-LOAN-IN NOT = SPACES                                   31 IMP
+   000151      3                         PERFORM 1100-CHECK-LOAN                                   162
+   000152      2                     END-IF
+   000153      1                 END-READ
+   000154                    END-PERFORM
+   000155                    IF WS-LOAN-COUNT = 0                                                  62
+   000156      1                 MOVE "LOAN_ACCOUNT" TO WS-SOURCE                                  85
+   000157      1                 MOVE "M300_EMPTY_INPUT" TO WS-CODE                                87
+   000158      1                 MOVE "Required loan input is empty" TO WS-DETAIL                  88
+   000159      1                 MOVE SPACES TO WS-KEY                                             IMP 86
+   000160      1                 PERFORM 9000-WRITE-EXCEPTION                                      392
+   000161                    END-IF.
+   000162                1100-CHECK-LOAN.
+   000163                    ADD 1 TO WS-LOAN-COUNT                                                62
+   000164                    IF WS-LOAN-COUNT > 1000                                               62
+   000165      1                 PERFORM 9900-CAPACITY-ERROR                                       402
+   000166                    END-IF
+   000167                    MOVE 0 TO WS-DELIMS                                                   61
+   000168                    INSPECT REC-LOAN-IN TALLYING WS-DELIMS FOR ALL "|"                    31 61
+   000169                    MOVE REC-LOAN-IN TO WS-LOAN-RAW(WS-LOAN-COUNT)                        31 78 62
+   000170                    MOVE "Y" TO WS-LOAN-VALID(WS-LOAN-COUNT)                              77 62
+   000171                    IF WS-DELIMS NOT = 25                                                 61
+1PP 5655-EC6 IBM Enterprise COBOL for z/OS  6.5.0 P260922       M3AUDIT   Date 11/09/2026  Time 12:20:35   Page     6
+   LineID  PL SL  ----+-*A-1-B--+----2----+----3----+----4----+----5----+----6----+----7-|--+----8 Map and Cross Reference
+0  000172      1                 MOVE "N" TO WS-LOAN-VALID(WS-LOAN-COUNT)                          77 62
+   000173      1                 MOVE "LOAN_ACCOUNT" TO WS-SOURCE                                  85
+   000174      1                 MOVE "M301_FIELD_COUNT" TO WS-CODE                                87
+   000175      1                 MOVE "Expected 26 loan fields" TO WS-DETAIL                       88
+   000176      1                 MOVE SPACES TO WS-KEY                                             IMP 86
+   000177      1                 PERFORM 9000-WRITE-EXCEPTION                                      392
+   000178                    END-IF
+   000179                    MOVE SPACES TO WS-FIELDS                                              IMP 72
+   000180                    UNSTRING REC-LOAN-IN DELIMITED BY "|"                                 31
+   000181                      INTO WS-FIELD(1) WS-FIELD(2) WS-FIELD(3)                            73 73 73
+   000182                           WS-FIELD(4) WS-FIELD(5) WS-FIELD(6)                            73 73 73
+   000183                           WS-FIELD(7) WS-FIELD(8) WS-FIELD(9)                            73 73 73
+   000184                           WS-FIELD(10) WS-FIELD(11) WS-FIELD(12)                         73 73 73
+   000185                           WS-FIELD(13) WS-FIELD(14) WS-FIELD(15)                         73 73 73
+   000186                           WS-FIELD(16) WS-FIELD(17) WS-FIELD(18)                         73 73 73
+   000187                           WS-FIELD(19) WS-FIELD(20) WS-FIELD(21)                         73 73 73
+   000188                           WS-FIELD(22) WS-FIELD(23) WS-FIELD(24)                         73 73 73
+   000189                           WS-FIELD(25) WS-FIELD(26)                                      73 73
+   000190                    END-UNSTRING
+   000191                    MOVE WS-FIELD(1)(1:10) TO WS-LOAN-ID(WS-LOAN-COUNT)                   73 76 62
+   000192                    IF WS-LOAN-ID(WS-LOAN-COUNT) = SPACES                                 76 62 IMP
+   000193      1                 MOVE "N" TO WS-LOAN-VALID(WS-LOAN-COUNT)                          77 62
+   000194      1                 MOVE "LOAN_ACCOUNT" TO WS-SOURCE                                  85
+   000195      1                 MOVE "M302_MISSING_KEY" TO WS-CODE                                87
+   000196      1                 MOVE "Loan ID is blank" TO WS-DETAIL                              88
+   000197      1                 MOVE SPACES TO WS-KEY                                             IMP 86
+   000198      1                 PERFORM 9000-WRITE-EXCEPTION                                      392
+   000199                    END-IF
+   000200                    PERFORM VARYING WS-I FROM 1 BY 1                                      59
+   000201                      UNTIL WS-I >= WS-LOAN-COUNT                                         59 62
+   000202      1                 IF WS-LOAN-ID(WS-I) =                                             76 59
+   000203      1                    WS-LOAN-ID(WS-LOAN-COUNT)                                      76 62
+   000204      2                     MOVE "N" TO WS-LOAN-VALID(WS-I)                               77 59
+   000205      2                     MOVE "N" TO WS-LOAN-VALID(WS-LOAN-COUNT)                      77 62
+   000206      2                     MOVE "LOAN_ACCOUNT" TO WS-SOURCE                              85
+   000207      2                     MOVE WS-LOAN-ID(WS-LOAN-COUNT) TO WS-KEY                      76 62 86
+   000208      2                     MOVE "M306_DUPLICATE_LOAN" TO WS-CODE                         87
+   000209      2                     MOVE "Duplicate loan ID" TO WS-DETAIL                         88
+   000210      2                     PERFORM 9000-WRITE-EXCEPTION                                  392
+   000211      2                     EXIT PERFORM
+   000212      1                 END-IF
+   000213                    END-PERFORM.
+   000214                2000-READ-TRANSACTIONS.
+   000215                    MOVE "N" TO WS-EOF                                                    58
+   000216                    PERFORM UNTIL WS-EOF = "Y"                                            58
+   000217      1                 READ TXN-IN                                                       32
+   000218      2                   AT END MOVE "Y" TO WS-EOF                                       58
+   000219      1                   NOT AT END
+   000220      2                     IF REC-TXN-IN NOT = SPACES                                    34 IMP
+   000221      3                         PERFORM 2100-CHECK-TRANSACTION                            232
+   000222      2                     END-IF
+   000223      1                 END-READ
+   000224                    END-PERFORM
+   000225                    IF WS-TXN-COUNT = 0                                                   63
+   000226      1                 MOVE "LOAN_TXN" TO WS-SOURCE                                      85
+   000227      1                 MOVE "M300_EMPTY_INPUT" TO WS-CODE                                87
+   000228      1                 MOVE "Required transaction input is empty" TO WS-DETAIL           88
+1PP 5655-EC6 IBM Enterprise COBOL for z/OS  6.5.0 P260922       M3AUDIT   Date 11/09/2026  Time 12:20:35   Page     7
+   LineID  PL SL  ----+-*A-1-B--+----2----+----3----+----4----+----5----+----6----+----7-|--+----8 Map and Cross Reference
+0  000229      1                 MOVE SPACES TO WS-KEY                                             IMP 86
+   000230      1                 PERFORM 9000-WRITE-EXCEPTION                                      392
+   000231                    END-IF.
+   000232                2100-CHECK-TRANSACTION.
+   000233                    ADD 1 TO WS-TXN-COUNT                                                 63
+   000234                    IF WS-TXN-COUNT > 10000                                               63
+   000235      1                 PERFORM 9900-CAPACITY-ERROR                                       402
+   000236                    END-IF
+   000237                    MOVE 0 TO WS-DELIMS                                                   61
+   000238                    INSPECT REC-TXN-IN TALLYING WS-DELIMS FOR ALL "|"                     34 61
+   000239                    MOVE SPACES TO WS-FIELDS                                              IMP 72
+   000240                    UNSTRING REC-TXN-IN DELIMITED BY "|"                                  34
+   000241                      INTO WS-FIELD(1) WS-FIELD(2) WS-FIELD(3)                            73 73 73
+   000242                           WS-FIELD(4) WS-FIELD(5) WS-FIELD(6)                            73 73 73
+   000243                           WS-FIELD(7) WS-FIELD(8) WS-FIELD(9)                            73 73 73
+   000244                           WS-FIELD(10)                                                   73
+   000245                    END-UNSTRING
+   000246                    MOVE WS-FIELD(1)(1:13) TO                                             73
+   000247                      WS-TXN-ENTRY(WS-TXN-COUNT)                                          80 63
+   000248                    IF WS-DELIMS NOT = 9                                                  61
+   000249      1                 MOVE "LOAN_TXN" TO WS-SOURCE                                      85
+   000250      1                 MOVE "M301_FIELD_COUNT" TO WS-CODE                                87
+   000251      1                 MOVE "Expected 10 transaction fields" TO WS-DETAIL                88
+   000252      1                 MOVE WS-TXN-ENTRY(WS-TXN-COUNT) TO WS-KEY                         80 63 86
+   000253      1                 PERFORM 9000-WRITE-EXCEPTION                                      392
+   000254                    END-IF
+   000255                    PERFORM VARYING WS-I FROM 1 BY 1                                      59
+   000256                      UNTIL WS-I >= WS-TXN-COUNT                                          59 63
+   000257      1                 IF WS-TXN-ENTRY(WS-I) =                                           80 59
+   000258      1                    WS-TXN-ENTRY(WS-TXN-COUNT)                                     80 63
+   000259      2                     MOVE "LOAN_TXN" TO WS-SOURCE                                  85
+   000260      2                     MOVE "M307_DUPLICATE_TXN" TO WS-CODE                          87
+   000261      2                     MOVE "Duplicate transaction ID" TO WS-DETAIL                  88
+   000262      2                     MOVE WS-TXN-ENTRY(WS-TXN-COUNT) TO WS-KEY                     80 63 86
+   000263      2                     PERFORM 9000-WRITE-EXCEPTION                                  392
+   000264      2                     EXIT PERFORM
+   000265      1                 END-IF
+   000266                    END-PERFORM
+   000267                    MOVE "N" TO WS-HIT                                                    90
+   000268                    PERFORM VARYING WS-I FROM 1 BY 1                                      59
+   000269                      UNTIL WS-I > WS-LOAN-COUNT                                          59 62
+   000270      1                 IF WS-LOAN-VALID(WS-I) = "Y" AND                                  77 59
+   000271      1                    WS-LOAN-ID(WS-I) = WS-FIELD(2)(1:10)                           76 59 73
+   000272      2                     MOVE "Y" TO WS-HIT                                            90
+   000273      2                     EXIT PERFORM
+   000274      1                 END-IF
+   000275                    END-PERFORM
+   000276                    IF WS-HIT = "N"                                                       90
+   000277      1                 MOVE "LOAN_TXN" TO WS-SOURCE                                      85
+   000278      1                 MOVE "M309_ORPHAN_TXN" TO WS-CODE                                 87
+   000279      1                 MOVE "Transaction loan ID not found" TO WS-DETAIL                 88
+   000280      1                 MOVE WS-TXN-ENTRY(WS-TXN-COUNT) TO WS-KEY                         80 63 86
+   000281      1                 PERFORM 9000-WRITE-EXCEPTION                                      392
+   000282                    END-IF.
+   000283                3000-READ-SCHEDULES.
+   000284                    MOVE "N" TO WS-EOF                                                    58
+   000285                    PERFORM UNTIL WS-EOF = "Y"                                            58
+1PP 5655-EC6 IBM Enterprise COBOL for z/OS  6.5.0 P260922       M3AUDIT   Date 11/09/2026  Time 12:20:35   Page     8
+   LineID  PL SL  ----+-*A-1-B--+----2----+----3----+----4----+----5----+----6----+----7-|--+----8 Map and Cross Reference
+0  000286      1                 READ SCHED-IN                                                     35
+   000287      2                   AT END MOVE "Y" TO WS-EOF                                       58
+   000288      1                   NOT AT END
+   000289      2                     IF REC-SCHED-IN NOT = SPACES                                  37 IMP
+   000290      3                         PERFORM 3100-CHECK-SCHEDULE                               301
+   000291      2                     END-IF
+   000292      1                 END-READ
+   000293                    END-PERFORM
+   000294                    IF WS-SCHED-COUNT = 0                                                 64
+   000295      1                 MOVE "REPAY_SCHEDULE" TO WS-SOURCE                                85
+   000296      1                 MOVE "M300_EMPTY_INPUT" TO WS-CODE                                87
+   000297      1                 MOVE "Required schedule input is empty" TO WS-DETAIL              88
+   000298      1                 MOVE SPACES TO WS-KEY                                             IMP 86
+   000299      1                 PERFORM 9000-WRITE-EXCEPTION                                      392
+   000300                    END-IF.
+   000301                3100-CHECK-SCHEDULE.
+   000302                    ADD 1 TO WS-SCHED-COUNT                                               64
+   000303                    IF WS-SCHED-COUNT > 20000                                             64
+   000304      1                 PERFORM 9900-CAPACITY-ERROR                                       402
+   000305                    END-IF
+   000306                    MOVE 0 TO WS-DELIMS                                                   61
+   000307                    INSPECT REC-SCHED-IN TALLYING WS-DELIMS FOR ALL "|"                   37 61
+   000308                    MOVE SPACES TO WS-FIELDS                                              IMP 72
+   000309                    UNSTRING REC-SCHED-IN DELIMITED BY "|"                                37
+   000310                      INTO WS-FIELD(1) WS-FIELD(2) WS-FIELD(3)                            73 73 73
+   000311                           WS-FIELD(4) WS-FIELD(5) WS-FIELD(6)                            73 73 73
+   000312                           WS-FIELD(7) WS-FIELD(8) WS-FIELD(9)                            73 73 73
+   000313                           WS-FIELD(10) WS-FIELD(11)                                      73 73
+   000314                    END-UNSTRING
+   000315                    MOVE WS-FIELD(1)(1:10) TO                                             73
+   000316                      WS-SCHED-LOAN(WS-SCHED-COUNT)                                       83 64
+   000317                    MOVE WS-FIELD(2)(1:3) TO                                              73
+   000318                      WS-SCHED-INST(WS-SCHED-COUNT)                                       84 64
+   000319                    IF WS-DELIMS NOT = 10                                                 61
+   000320      1                 MOVE "REPAY_SCHEDULE" TO WS-SOURCE                                85
+   000321      1                 MOVE "M301_FIELD_COUNT" TO WS-CODE                                87
+   000322      1                 MOVE "Expected 11 schedule fields" TO WS-DETAIL                   88
+   000323      1                 MOVE WS-SCHED-LOAN(WS-SCHED-COUNT) TO WS-KEY                      83 64 86
+   000324      1                 PERFORM 9000-WRITE-EXCEPTION                                      392
+   000325                    END-IF
+   000326                    PERFORM VARYING WS-I FROM 1 BY 1                                      59
+   000327                      UNTIL WS-I >= WS-SCHED-COUNT                                        59 64
+   000328      1                 IF WS-SCHED-LOAN(WS-I) =                                          83 59
+   000329      1                      WS-SCHED-LOAN(WS-SCHED-COUNT) AND                            83 64
+   000330      1                    WS-SCHED-INST(WS-I) =                                          84 59
+   000331      1                      WS-SCHED-INST(WS-SCHED-COUNT)                                84 64
+   000332      2                     MOVE "REPAY_SCHEDULE" TO WS-SOURCE                            85
+   000333      2                     MOVE "M308_DUPLICATE_SCHED" TO WS-CODE                        87
+   000334      2                     MOVE "Duplicate loan/installment" TO WS-DETAIL                88
+   000335      2                     MOVE WS-SCHED-LOAN(WS-SCHED-COUNT) TO WS-KEY                  83 64 86
+   000336      2                     PERFORM 9000-WRITE-EXCEPTION                                  392
+   000337      2                     EXIT PERFORM
+   000338      1                 END-IF
+   000339                    END-PERFORM
+   000340                    MOVE "N" TO WS-HIT                                                    90
+   000341                    PERFORM VARYING WS-I FROM 1 BY 1                                      59
+   000342                      UNTIL WS-I > WS-LOAN-COUNT                                          59 62
+1PP 5655-EC6 IBM Enterprise COBOL for z/OS  6.5.0 P260922       M3AUDIT   Date 11/09/2026  Time 12:20:35   Page     9
+   LineID  PL SL  ----+-*A-1-B--+----2----+----3----+----4----+----5----+----6----+----7-|--+----8 Map and Cross Reference
+0  000343      1                 IF WS-LOAN-VALID(WS-I) = "Y" AND                                  77 59
+   000344      1                    WS-LOAN-ID(WS-I) =                                             76 59
+   000345      1                      WS-SCHED-LOAN(WS-SCHED-COUNT)                                83 64
+   000346      2                     MOVE "Y" TO WS-HIT                                            90
+   000347      2                     EXIT PERFORM
+   000348      1                 END-IF
+   000349                    END-PERFORM
+   000350                    IF WS-HIT = "N"                                                       90
+   000351      1                 MOVE "REPAY_SCHEDULE" TO WS-SOURCE                                85
+   000352      1                 MOVE "M310_ORPHAN_SCHED" TO WS-CODE                               87
+   000353      1                 MOVE "Schedule loan ID not found" TO WS-DETAIL                    88
+   000354      1                 MOVE WS-SCHED-LOAN(WS-SCHED-COUNT) TO WS-KEY                      83 64 86
+   000355      1                 PERFORM 9000-WRITE-EXCEPTION                                      392
+   000356                    END-IF.
+   000357                4000-COUNT-DISB-EXCEPTIONS.
+   000358                    MOVE "N" TO WS-EOF                                                    58
+   000359                    PERFORM UNTIL WS-EOF = "Y"                                            58
+   000360      1                 READ DISB-IN                                                      38
+   000361      2                   AT END MOVE "Y" TO WS-EOF                                       58
+   000362      1                   NOT AT END
+   000363      2                     IF REC-DISB-IN NOT = SPACES                                   40 IMP
+   000364      3                         ADD 1 TO WS-DISB-COUNT                                    65
+   000365      2                     END-IF
+   000366      1                 END-READ
+   000367                    END-PERFORM.
+   000368                5000-WRITE-VALID-LOANS.
+   000369                    PERFORM VARYING WS-I FROM 1 BY 1                                      59
+   000370                      UNTIL WS-I > WS-LOAN-COUNT                                          59 62
+   000371      1                 IF WS-LOAN-VALID(WS-I) = "Y"                                      77 59
+   000372      2                     MOVE WS-LOAN-RAW(WS-I) TO REC-LOAN-OUT                        78 59 43
+   000373      2                     WRITE REC-LOAN-OUT                                            43
+   000374      1                 END-IF
+   000375                    END-PERFORM.
+   000376                6000-WRITE-SUMMARY.
+   000377                    MOVE WS-LOAN-COUNT TO WS-LOAN-NUM                                     62 67
+   000378                    MOVE WS-TXN-COUNT TO WS-TXN-NUM                                       63 68
+   000379                    MOVE WS-SCHED-COUNT TO WS-SCHED-NUM                                   64 69
+   000380                    MOVE WS-DISB-COUNT TO WS-DISB-NUM                                     65 70
+   000381                    MOVE WS-EXCP-COUNT TO WS-EXCP-NUM                                     66 71
+   000382                    MOVE SPACES TO REC-SUMMARY-OUT                                        IMP 49
+   000383                    STRING "M3SUMMARY|LOANS=" WS-LOAN-NUM                                 67
+   000384                      "|TXNS=" WS-TXN-NUM                                                 68
+   000385                      "|SCHEDULES=" WS-SCHED-NUM                                          69
+   000386                      "|DISBEXCP=" WS-DISB-NUM                                            70
+   000387                      "|EXCEPTIONS=" WS-EXCP-NUM                                          71
+   000388                      "|RECON=BLOCKED_POLICY_REQUIRED"
+   000389                      DELIMITED BY SIZE INTO REC-SUMMARY-OUT                              49
+   000390                    END-STRING
+   000391                    WRITE REC-SUMMARY-OUT.                                                49
+   000392                9000-WRITE-EXCEPTION.
+   000393                    ADD 1 TO WS-EXCP-COUNT                                                66
+   000394                    MOVE SPACES TO REC-EXCP-OUT                                           IMP 46
+   000395                    STRING FUNCTION TRIM(WS-SOURCE) "|"                                   IFN 85
+   000396                      FUNCTION TRIM(WS-CODE) "|"                                          IFN 87
+   000397                      FUNCTION TRIM(WS-KEY) "|"                                           IFN 86
+   000398                      FUNCTION TRIM(WS-DETAIL)                                            IFN 88
+   000399                      DELIMITED BY SIZE INTO REC-EXCP-OUT                                 46
+1PP 5655-EC6 IBM Enterprise COBOL for z/OS  6.5.0 P260922       M3AUDIT   Date 11/09/2026  Time 12:20:35   Page    10
+   LineID  PL SL  ----+-*A-1-B--+----2----+----3----+----4----+----5----+----6----+----7-|--+----8 Map and Cross Reference
+0  000400                    END-STRING
+   000401                    WRITE REC-EXCP-OUT.                                                   46
+   000402                9900-CAPACITY-ERROR.
+   000403                    DISPLAY "M3AUDIT: TABLE CAPACITY EXCEEDED"
+   000404                    MOVE 8 TO RETURN-CODE                                                 IMP IMP
+   000405                    STOP RUN.
+1PP 5655-EC6 IBM Enterprise COBOL for z/OS  6.5.0 P260922       M3AUDIT   Date 11/09/2026  Time 12:20:35   Page    11
+0An "M" preceding a data-name reference indicates that the data-name is modified by this reference.
+
+  Defined   Cross-reference of data names   References
+
+       38   DISB-IN. . . . . . . . . . . .  15 119 131 360
+       44   EXCP-OUT . . . . . . . . . . .  21 94 132
+       54   FS-DISB. . . . . . . . . . . .  17 120 121
+       56   FS-EXCP. . . . . . . . . . . .  23 95
+       51   FS-LOAN. . . . . . . . . . . .  8 102 103
+       55   FS-LOAN-OUT. . . . . . . . . .  20 95
+       53   FS-SCHED . . . . . . . . . . .  14 114 115
+       57   FS-SUM . . . . . . . . . . . .  26 96
+       52   FS-TXN . . . . . . . . . . . .  11 108 109
+       29   LOAN-IN. . . . . . . . . . . .  6 101 131 147
+       41   LOAN-OUT . . . . . . . . . . .  18 94 132
+       40   REC-DISB-IN. . . . . . . . . .  363
+       46   REC-EXCP-OUT . . . . . . . . .  M394 M399 401
+       31   REC-LOAN-IN. . . . . . . . . .  150 168 169 180
+       43   REC-LOAN-OUT . . . . . . . . .  M372 373
+       37   REC-SCHED-IN . . . . . . . . .  289 307 309
+       49   REC-SUMMARY-OUT. . . . . . . .  M382 M389 391
+       34   REC-TXN-IN . . . . . . . . . .  220 238 240
+        0   RETURN-CODE. . . . . . . . . .  98 M98 104 M104 110 M110 116 M116 122 M122 139 M139 141 M141 404 M404
+       35   SCHED-IN . . . . . . . . . . .  12 113 131 286
+       47   SUMMARY-OUT. . . . . . . . . .  24 94 132
+       32   TXN-IN . . . . . . . . . . . .  9 107 131 217
+       87   WS-CODE. . . . . . . . . . . .  M157 M174 M195 M208 M227 M250 M260 M278 M296 M321 M333 M352 396
+       61   WS-DELIMS. . . . . . . . . . .  M167 M168 171 M237 M238 248 M306 M307 319
+       88   WS-DETAIL. . . . . . . . . . .  M158 M175 M196 M209 M228 M251 M261 M279 M297 M322 M334 M353 398
+       65   WS-DISB-COUNT. . . . . . . . .  136 M364 380
+       70   WS-DISB-NUM. . . . . . . . . .  M380 386
+       58   WS-EOF . . . . . . . . . . . .  M145 146 M148 M215 216 M218 M284 285 M287 M358 359 M361
+       66   WS-EXCP-COUNT. . . . . . . . .  137 138 381 M393
+       71   WS-EXCP-NUM. . . . . . . . . .  M381 387
+       73   WS-FIELD . . . . . . . . . . .  M181 M181 M181 M182 M182 M182 M183 M183 M183 M184 M184 M184 M185 M185 M185 M186
+                                            M186 M186 M187 M187 M187 M188 M188 M188 M189 M189 191 M241 M241 M241 M242 M242
+                                            M242 M243 M243 M243 M244 246 271 M310 M310 M310 M311 M311 M311 M312 M312 M312
+                                            M313 M313 315 317
+       72   WS-FIELDS. . . . . . . . . . .  M179 M239 M308
+       90   WS-HIT . . . . . . . . . . . .  M267 M272 276 M340 M346 350
+       59   WS-I . . . . . . . . . . . . .  M200 201 202 204 M255 256 257 M268 269 270 271 M326 327 328 330 M341 342 343
+                                            344 M369 370 371 372
+       60   WS-J
+       86   WS-KEY . . . . . . . . . . . .  M159 M176 M197 M207 M229 M252 M262 M280 M298 M323 M335 M354 397
+       62   WS-LOAN-COUNT. . . . . . . . .  133 155 M163 164 169 170 172 191 192 193 201 203 205 207 269 342 370 377
+       75   WS-LOAN-ENTRY
+       76   WS-LOAN-ID . . . . . . . . . .  M191 192 202 203 207 271 344
+       67   WS-LOAN-NUM. . . . . . . . . .  M377 383
+       78   WS-LOAN-RAW. . . . . . . . . .  M169 372
+       74   WS-LOAN-TABLE
+       77   WS-LOAN-VALID. . . . . . . . .  M170 M172 M193 M204 M205 270 343 371
+       89   WS-OUT-TEXT
+       64   WS-SCHED-COUNT . . . . . . . .  135 294 M302 303 316 318 323 327 329 331 335 345 354 379
+       82   WS-SCHED-ENTRY
+       84   WS-SCHED-INST. . . . . . . . .  M318 330 331
+       83   WS-SCHED-LOAN. . . . . . . . .  M316 323 328 329 335 345 354
+       69   WS-SCHED-NUM . . . . . . . . .  M379 385
+       81   WS-SCHED-TABLE
+1PP 5655-EC6 IBM Enterprise COBOL for z/OS  6.5.0 P260922       M3AUDIT   Date 11/09/2026  Time 12:20:35   Page    12
+0 Defined   Cross-reference of data names   References
+
+0      85   WS-SOURCE. . . . . . . . . . .  M156 M173 M194 M206 M226 M249 M259 M277 M295 M320 M332 M351 395
+       91   WS-STATUS-TEXT
+       63   WS-TXN-COUNT . . . . . . . . .  134 225 M233 234 247 252 256 258 262 280 378
+       80   WS-TXN-ENTRY . . . . . . . . .  M247 252 257 258 262 280
+       68   WS-TXN-NUM . . . . . . . . . .  M378 384
+       79   WS-TXN-TABLE
+1PP 5655-EC6 IBM Enterprise COBOL for z/OS  6.5.0 P260922       M3AUDIT   Date 11/09/2026  Time 12:20:35   Page    13
+0Context usage is indicated by the letter preceding a procedure-name reference.
+ These letters and their meanings are:
+     A = ALTER (procedure-name)
+     D = GO TO (procedure-name) DEPENDING ON
+     E = End of range of (PERFORM) through (procedure-name)
+     G = GO TO (procedure-name)
+     P = PERFORM (procedure-name)
+     T = (ALTER) TO PROCEED TO (procedure-name)
+     U = USE FOR DEBUGGING (procedure-name)
+
+  Defined   Cross-reference of procedures   References
+
+       93   0000-MAIN
+      144   1000-READ-LOANS. . . . . . . .  P125
+      162   1100-CHECK-LOAN. . . . . . . .  P151
+      214   2000-READ-TRANSACTIONS . . . .  P126
+      232   2100-CHECK-TRANSACTION . . . .  P221
+      283   3000-READ-SCHEDULES. . . . . .  P127
+      301   3100-CHECK-SCHEDULE. . . . . .  P290
+      357   4000-COUNT-DISB-EXCEPTIONS . .  P128
+      368   5000-WRITE-VALID-LOANS . . . .  P129
+      376   6000-WRITE-SUMMARY . . . . . .  P130
+      392   9000-WRITE-EXCEPTION . . . . .  P160 P177 P198 P210 P230 P253 P263 P281 P299 P324 P336 P355
+      402   9900-CAPACITY-ERROR. . . . . .  P165 P235 P304
+1PP 5655-EC6 IBM Enterprise COBOL for z/OS  6.5.0 P260922       M3AUDIT   Date 11/09/2026  Time 12:20:35   Page    14
+0 Defined   Cross-reference of programs     References
+
+        2   M3AUDIT
+1PP 5655-EC6 IBM Enterprise COBOL for z/OS  6.5.0 P260922       M3AUDIT   Date 11/09/2026  Time 12:20:35   Page    15
+0LineID  Message code  Message text
+
+    165  IGYCB7310-W   The "PERFORM" statement at "PERFORM (line 165.1)" cannot reach its exit.
+
+    235  IGYCB7310-W   The "PERFORM" statement at "PERFORM (line 235.1)" cannot reach its exit.
+
+    304  IGYCB7310-W   The "PERFORM" statement at "PERFORM (line 304.1)" cannot reach its exit.
+-Messages    Total    Informational    Warning    Error    Severe    Terminating
+0Printed:       3                          3
+-* Statistics for COBOL program M3AUDIT:
+ *    Source records = 405
+ *    Data Division statements = 48
+ *    Procedure Division statements = 204
+ *    Generated COBOL statements = 0
+ *    Program complexity factor = 206
+0End of compilation 1,  program M3AUDIT,  highest severity 4.
+0Return code 4

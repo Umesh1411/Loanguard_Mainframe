@@ -1,0 +1,24 @@
+﻿{
+    "pipeline":  "Member 1 Ingestion and Underwriting",
+    "status":  "SUCCEEDED",
+    "timestamp":  "2026-10-28T23:14:37.5289118+05:30",
+    "completed":  "2026-10-28T23:14:44.5283715+05:30",
+    "compiler":  "C:\\msys64\\ucrt64\\bin\\cobc.exe",
+    "log_file":  "C:\\Users\\r512r\\.vscode\\MT-CP\\MSME-LoanGuard\\MSME-LoanGuard-M1-M2_integrated\\outputs\\member1\\logs\\member1_execution_20261028_231437.log",
+    "counts":  {
+                   "applications_input":  500,
+                   "valid_applications":  500,
+                   "rejected_applications":  0,
+                   "gst_feed_input":  6000,
+                   "gst_valid_rows":  6000,
+                   "gst_reject_rows":  0,
+                   "gst_summary_rows":  6000,
+                   "gst_summary_rejects":  0,
+                   "uw_decisions_total":  500,
+                   "uw_approved":  169,
+                   "uw_conditional":  294,
+                   "uw_referred":  37,
+                   "uw_declined":  0,
+                   "uw_errors":  0
+               }
+}

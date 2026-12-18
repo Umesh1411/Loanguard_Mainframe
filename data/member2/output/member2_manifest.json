@@ -1,0 +1,24 @@
+﻿{
+    "pipeline":  "Member 2 Loan Servicing Local Simulation",
+    "status":  "SUCCEEDED",
+    "max_rc":  4,
+    "step_rcs":  {
+                     "LNJOIN":  0,
+                     "LNSCHED":  4,
+                     "SCHDCHK":  0,
+                     "LNDISB":  4,
+                     "LNREPAY":  0,
+                     "RPT201":  0,
+                     "RPT202":  0
+                 },
+    "timestamp":  "2026-10-28T23:14:53.5517320+05:30",
+    "completed":  "2026-10-28T23:14:57.6601383+05:30",
+    "log_file":  "C:\\Users\\r512r\\.vscode\\MT-CP\\MSME-LoanGuard\\MSME-LoanGuard-M1-M2_integrated\\outputs\\member2\\logs\\member2_local_20261028_231447.log",
+    "counts":  {
+                   "joined_records":  500,
+                   "schedule_installments":  5052,
+                   "disbursed_loans":  169,
+                   "disbursement_exceptions":  331,
+                   "repayment_rejects":  0
+               }
+}

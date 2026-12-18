@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "1.0",
+  "evidenceType": "isolated-zos-test",
+  "userHlq": "Z72792",
+  "status": "COMPLETED_WITH_WARNINGS_AND_TEST_EXCEPTIONS",
+  "sourceMembersModified": false,
+  "member2InputsModified": false,
+  "member5JobsSubmitted": false,
+  "lastAuthenticationStatus": "HTTP_401",
+  "jobs": [
+    {
+      "jobId": "JOB03819",
+      "jobName": "M3M4L09",
+      "purpose": "Allocate isolated M3/M4 PDSE load library",
+      "returnCode": "0000",
+      "evidencePath": "data/member3/output/zowe/T261109A/allocate-load/JOB03819/"
+    },
+    {
+      "jobId": "JOB03821",
+      "jobName": "M3M4C09",
+      "purpose": "Compile and link M3/M4 programs",
+      "returnCode": "0004",
+      "warning": "M3AUDIT has three IGYCB7310-W warnings on the fatal capacity-overflow path.",
+      "evidencePath": "data/member3/output/zowe/T261109A/compile/JOB03821/"
+    },
+    {
+      "jobId": "JOB03846",
+      "jobName": "M3M4R09",
+      "purpose": "Run isolated M3/M4 fixture pipeline",
+      "returnCode": "0004",
+      "stepReturnCodes": {
+        "M3AUDIT": "0000",
+        "DPDCLS": "0000",
+        "PROVCAL": "0004",
+        "EWSENG": "0004",
+        "ALRTMGR": "0004"
+      },
+      "evidencePath": "data/member3/output/zowe/T261109A/run/JOB03846/"
+    }
+  ],
+  "outputsPath": "data/member3/output/zowe/T261109A/datasets/",
+  "productionAcceptance": "BLOCKED"
+}

@@ -1,0 +1,279 @@
+1PP 5655-EC6 IBM Enterprise COBOL for z/OS  6.5.0 P260922                 Date 11/09/2026  Time 12:20:45   Page     1
+0Options in effect:
+  NOADATA
+    ADV
+    AFP(NOVOLATILE)
+    QUOTE
+    ARCH(11)
+    ARITH(COMPAT)
+  NOAWO
+  NOBLOCK0
+    BUFSIZE(4096)
+  NOCICS
+    CODEPAGE(1140)
+  NOCOMPILE(S)
+    CONDCOMP(NOSKIPSRC)
+  NOCOPYLOC
+  NOCOPYRIGHT
+  NOCURRENCY
+    DATA(31)
+    DBCS
+  NODECK
+  NODEFINE
+  NODIAGTRUNC
+    DISPSIGN(COMPAT)
+  NODLL
+  NODUMP
+  NODYNAM
+  NOEXIT
+  NOEXPORTALL
+  NOFASTSRT
+    FLAG(I,I)
+  NOFLAGSTD
+    HGPR(PRESERVE)
+  NOINITCHECK
+  NOINITIAL
+    INLINE
+    INTDATE(ANSI)
+  NOINVDATA
+  NOJAVAIOP
+    LANGUAGE(EN)
+    LINECOUNT(60)
+  NOLIST
+    LP(32)
+  NOLSACHECK
+  NOMAP
+    MAXPCF(100000)
+  NOMDECK
+  NONAME
+    NSYMBOL(NATIONAL)
+  NONUMBER
+  NONUMCHECK
+    NUMPROC(NOPFD)
+    OBJECT
+  NOOFFSET
+    OPTIMIZE(0)
+    OUTDD(SYSOUT)
+  NOPARMCHECK
+    PGMNAME(COMPAT)
+    QUALIFY(COMPAT)
+1PP 5655-EC6 IBM Enterprise COBOL for z/OS  6.5.0 P260922                 Date 11/09/2026  Time 12:20:45   Page     2
+0   RENT
+    RMODE(AUTO)
+  NORULES
+  NOSERVICE
+    SEQUENCE
+    SMARTBIN(NONAMES)
+    SOURCE(DEC)
+    SPACE(1)
+  NOSQL
+    SQLCCSID
+  NOSQLIMS
+  NOSSRANGE
+  NOSTGOPT
+    SUPPRESS
+  NOTERM
+  NOTEST(NODWARF,NOSOURCE,NOSEPARATE)
+  NOTHREAD
+    TRUNC(STD)
+    TUNE(11)
+  NOVBREF
+    VLR(STANDARD)
+    VSAMOPENFS(COMPAT)
+  NOWORD
+    XMLPARSE(XMLSS)
+    XREF(FULL)
+    ZWB
+1PP 5655-EC6 IBM Enterprise COBOL for z/OS  6.5.0 P260922       PROVCALC  Date 11/09/2026  Time 12:20:45   Page     3
+   LineID  PL SL  ----+-*A-1-B--+----2----+----3----+----4----+----5----+----6----+----7-|--+----8 Map and Cross Reference
+0  000001                IDENTIFICATION DIVISION.
+   000002                PROGRAM-ID. PROVCALC.
+   000003                ENVIRONMENT DIVISION.
+   000004                INPUT-OUTPUT SECTION.
+   000005                FILE-CONTROL.
+   000006                    SELECT PROV-IN ASSIGN TO PROVIN                                       17
+   000007                      ORGANIZATION IS SEQUENTIAL
+   000008                      FILE STATUS IS FS-IN.                                               24
+   000009                    SELECT PROV-OUT ASSIGN TO PROVOUT                                     19
+   000010                      ORGANIZATION IS SEQUENTIAL
+   000011                      FILE STATUS IS FS-OUT.                                              25
+   000012                    SELECT PROV-EXCP ASSIGN TO PROVEXCP                                   21
+   000013                      ORGANIZATION IS SEQUENTIAL
+   000014                      FILE STATUS IS FS-EXCP.                                             26
+   000015                DATA DIVISION.
+   000016                FILE SECTION.
+   000017                FD PROV-IN RECORDING MODE IS F.
+   000018                01 REC-PROV-IN PIC X(512).
+   000019                FD PROV-OUT RECORDING MODE IS F.
+   000020                01 REC-PROV-OUT PIC X(512).
+   000021                FD PROV-EXCP RECORDING MODE IS F.
+   000022                01 REC-PROV-EXCP PIC X(512).
+   000023                WORKING-STORAGE SECTION.
+   000024                01 FS-IN PIC XX.
+   000025                01 FS-OUT PIC XX.
+   000026                01 FS-EXCP PIC XX.
+   000027                01 WS-EOF PIC X VALUE "N".
+   000028                01 WS-FIELDS.
+   000029                   05 WS-F OCCURS 6 TIMES PIC X(80).
+   000030                01 WS-LOAN-ID PIC X(10).
+   000031                01 WS-BASE PIC S9(13)V99 COMP-3.
+   000032                01 WS-RATE PIC S9(1)V9(8) COMP-3.
+   000033                01 WS-PROVISION PIC S9(13)V99 COMP-3.
+   000034                01 WS-PROV-EDIT PIC Z(12)9.99.
+   000035                01 WS-BASE-EDIT PIC Z(12)9.99.
+   000036                01 WS-OUT PIC X(512).
+   000037                01 WS-ERROR PIC X(100).
+   000038                01 WS-COUNT PIC 9(7) COMP-5 VALUE 0.
+   000039                01 WS-ERROR-COUNT PIC 9(7) COMP-5 VALUE 0.
+   000040                PROCEDURE DIVISION.
+   000041                0000-MAIN.
+   000042                    OPEN INPUT PROV-IN                                                    17
+   000043                    IF FS-IN NOT = "00"                                                   24
+   000044      1                 DISPLAY "PROVCALC: PROVIN OPEN FAILED " FS-IN                     24
+   000045      1                 MOVE 8 TO RETURN-CODE                                             IMP IMP
+   000046      1                 GOBACK
+   000047                    END-IF
+   000048                    OPEN OUTPUT PROV-OUT PROV-EXCP                                        19 21
+   000049                    IF FS-OUT NOT = "00" OR FS-EXCP NOT = "00"                            25 26
+   000050      1                 DISPLAY "PROVCALC: OUTPUT OPEN FAILED"
+   000051      1                 MOVE 8 TO RETURN-CODE                                             IMP IMP
+   000052      1                 GOBACK
+   000053                    END-IF
+   000054                    MOVE "N" TO WS-EOF                                                    27
+   000055                    PERFORM UNTIL WS-EOF = "Y"                                            27
+   000056      1               READ PROV-IN                                                        17
+   000057      2                 AT END MOVE "Y" TO WS-EOF                                         27
+1PP 5655-EC6 IBM Enterprise COBOL for z/OS  6.5.0 P260922       PROVCALC  Date 11/09/2026  Time 12:20:45   Page     4
+   LineID  PL SL  ----+-*A-1-B--+----2----+----3----+----4----+----5----+----6----+----7-|--+----8 Map and Cross Reference
+0  000058      1                 NOT AT END
+   000059      2                   IF REC-PROV-IN NOT = SPACES                                     18 IMP
+   000060      3                     PERFORM 1000-CALCULATE                                        73
+   000061      2                   END-IF
+   000062      1               END-READ
+   000063                    END-PERFORM
+   000064                    CLOSE PROV-IN PROV-OUT PROV-EXCP                                      17 19 21
+   000065                    DISPLAY "PROVCALC INPUT ROWS=" WS-COUNT                               38
+   000066                    DISPLAY "PROVCALC EXCEPTIONS=" WS-ERROR-COUNT                         39
+   000067                    IF WS-ERROR-COUNT > 0                                                 39
+   000068      1                 MOVE 4 TO RETURN-CODE                                             IMP IMP
+   000069                    ELSE
+   000070      1                 MOVE 0 TO RETURN-CODE                                             IMP IMP
+   000071                    END-IF
+   000072                    GOBACK.
+   000073                1000-CALCULATE.
+   000074                    ADD 1 TO WS-COUNT                                                     38
+   000075                    MOVE SPACES TO WS-FIELDS                                              IMP 28
+   000076                    UNSTRING REC-PROV-IN DELIMITED BY "|"                                 18
+   000077                      INTO WS-F(1) WS-F(2) WS-F(3)                                        29 29 29
+   000078                           WS-F(4) WS-F(5) WS-F(6)                                        29 29 29
+   000079                    END-UNSTRING
+   000080                    MOVE WS-F(1)(1:10) TO WS-LOAN-ID                                      29 30
+   000081                    MOVE SPACES TO WS-ERROR                                               IMP 37
+   000082                    IF FUNCTION TEST-NUMVAL(WS-F(3)) NOT = 0                              IFN 29
+   000083      1                 MOVE "INVALID_PROVISION_BASE" TO WS-ERROR                         37
+   000084                    ELSE
+   000085      1               IF FUNCTION TEST-NUMVAL(WS-F(4)) NOT = 0                            IFN 29
+   000086      2                 MOVE "INVALID_PROVISION_RATE" TO WS-ERROR                         37
+   000087      1               ELSE
+   000088      2                 COMPUTE WS-BASE = FUNCTION NUMVAL(WS-F(3))                        31 IFN 29
+   000089      2                 COMPUTE WS-RATE = FUNCTION NUMVAL(WS-F(4))                        32 IFN 29
+   000090      2                 IF WS-BASE < 0 OR WS-RATE < 0 OR WS-RATE > 1                      31 32 32
+   000091      3                   MOVE "BASE_OR_RATE_OUT_OF_RANGE" TO WS-ERROR                    37
+   000092      2                 ELSE
+   000093      3                   IF WS-F(5) = "HALF-UP"                                          29
+   000094      4                     COMPUTE WS-PROVISION ROUNDED =                                33
+   000095      4                       WS-BASE * WS-RATE                                           31 32
+   000096      3                   ELSE
+   000097      4                     IF WS-F(5) = "TRUNC"                                          29
+   000098      5                       COMPUTE WS-PROVISION =                                      33
+   000099      5                         WS-BASE * WS-RATE                                         31 32
+   000100      4                     ELSE
+   000101      5                       MOVE "ROUNDING_POLICY_UNSUPPORTED" TO
+   000102      5                         WS-ERROR                                                  37
+   000103      4                     END-IF
+   000104      3                   END-IF
+   000105      2                 END-IF
+   000106      1               END-IF
+   000107                    END-IF
+   000108                    IF WS-ERROR NOT = SPACES                                              37 IMP
+   000109      1                 ADD 1 TO WS-ERROR-COUNT                                           39
+   000110      1                 MOVE SPACES TO REC-PROV-EXCP                                      IMP 22
+   000111      1                 STRING FUNCTION TRIM(WS-LOAN-ID) "|"                              IFN 30
+   000112      1                   FUNCTION TRIM(WS-ERROR) "|"                                     IFN 37
+   000113      1                   FUNCTION TRIM(WS-F(6))                                          IFN 29
+   000114      1                   DELIMITED BY SIZE INTO REC-PROV-EXCP                            22
+1PP 5655-EC6 IBM Enterprise COBOL for z/OS  6.5.0 P260922       PROVCALC  Date 11/09/2026  Time 12:20:45   Page     5
+   LineID  PL SL  ----+-*A-1-B--+----2----+----3----+----4----+----5----+----6----+----7-|--+----8 Map and Cross Reference
+0  000115      1                 END-STRING
+   000116      1                 WRITE REC-PROV-EXCP                                               22
+   000117      1                 EXIT PARAGRAPH
+   000118                    END-IF
+   000119                    MOVE WS-BASE TO WS-BASE-EDIT                                          31 35
+   000120                    MOVE WS-PROVISION TO WS-PROV-EDIT                                     33 34
+   000121                    MOVE SPACES TO WS-OUT                                                 IMP 36
+   000122                    STRING FUNCTION TRIM(WS-LOAN-ID) "|"                                  IFN 30
+   000123                      FUNCTION TRIM(WS-F(2)) "|"                                          IFN 29
+   000124                      FUNCTION TRIM(WS-BASE-EDIT) "|"                                     IFN 35
+   000125                      FUNCTION TRIM(WS-F(4)) "|"                                          IFN 29
+   000126                      FUNCTION TRIM(WS-PROV-EDIT) "|"                                     IFN 34
+   000127                      FUNCTION TRIM(WS-F(5)) "|"                                          IFN 29
+   000128                      FUNCTION TRIM(WS-F(6))                                              IFN 29
+   000129                      DELIMITED BY SIZE INTO WS-OUT                                       36
+   000130                    END-STRING
+   000131                    MOVE WS-OUT TO REC-PROV-OUT                                           36 20
+   000132                    WRITE REC-PROV-OUT.                                                   20
+1PP 5655-EC6 IBM Enterprise COBOL for z/OS  6.5.0 P260922       PROVCALC  Date 11/09/2026  Time 12:20:45   Page     6
+0An "M" preceding a data-name reference indicates that the data-name is modified by this reference.
+
+  Defined   Cross-reference of data names   References
+
+       26   FS-EXCP. . . . . . . . . . . .  14 49
+       24   FS-IN. . . . . . . . . . . . .  8 43 44
+       25   FS-OUT . . . . . . . . . . . .  11 49
+       21   PROV-EXCP. . . . . . . . . . .  12 48 64
+       17   PROV-IN. . . . . . . . . . . .  6 42 56 64
+       19   PROV-OUT . . . . . . . . . . .  9 48 64
+       22   REC-PROV-EXCP. . . . . . . . .  M110 M114 116
+       18   REC-PROV-IN. . . . . . . . . .  59 76
+       20   REC-PROV-OUT . . . . . . . . .  M131 132
+        0   RETURN-CODE. . . . . . . . . .  45 M45 51 M51 68 M68 70 M70
+       31   WS-BASE. . . . . . . . . . . .  M88 90 95 99 119
+       35   WS-BASE-EDIT . . . . . . . . .  M119 124
+       38   WS-COUNT . . . . . . . . . . .  65 M74
+       27   WS-EOF . . . . . . . . . . . .  M54 55 M57
+       37   WS-ERROR . . . . . . . . . . .  M81 M83 M86 M91 M102 108 112
+       39   WS-ERROR-COUNT . . . . . . . .  66 67 M109
+       29   WS-F . . . . . . . . . . . . .  M77 M77 M77 M78 M78 M78 80 82 85 88 89 93 97 113 123 125 127 128
+       28   WS-FIELDS. . . . . . . . . . .  M75
+       30   WS-LOAN-ID . . . . . . . . . .  M80 111 122
+       36   WS-OUT . . . . . . . . . . . .  M121 M129 131
+       34   WS-PROV-EDIT . . . . . . . . .  M120 126
+       33   WS-PROVISION . . . . . . . . .  M94 M98 120
+       32   WS-RATE. . . . . . . . . . . .  M89 90 90 95 99
+1PP 5655-EC6 IBM Enterprise COBOL for z/OS  6.5.0 P260922       PROVCALC  Date 11/09/2026  Time 12:20:45   Page     7
+0Context usage is indicated by the letter preceding a procedure-name reference.
+ These letters and their meanings are:
+     A = ALTER (procedure-name)
+     D = GO TO (procedure-name) DEPENDING ON
+     E = End of range of (PERFORM) through (procedure-name)
+     G = GO TO (procedure-name)
+     P = PERFORM (procedure-name)
+     T = (ALTER) TO PROCEED TO (procedure-name)
+     U = USE FOR DEBUGGING (procedure-name)
+
+  Defined   Cross-reference of procedures   References
+
+       41   0000-MAIN
+       73   1000-CALCULATE . . . . . . . .  P60
+1PP 5655-EC6 IBM Enterprise COBOL for z/OS  6.5.0 P260922       PROVCALC  Date 11/09/2026  Time 12:20:45   Page     8
+0 Defined   Cross-reference of programs     References
+
+        2   PROVCALC
+-* Statistics for COBOL program PROVCALC:
+ *    Source records = 132
+ *    Data Division statements = 19
+ *    Procedure Division statements = 53
+ *    Generated COBOL statements = 0
+ *    Program complexity factor = 54
+0End of compilation 1,  program PROVCALC,  no statements flagged.
+0Return code 0

@@ -1,0 +1,15 @@
+﻿{
+    "zowe_user_id":  "Z72792",
+    "shared_hlq":  "Z72792",
+    "dsn_prefix":  "Z72792.LNGUARD",
+    "shared_prefix":  "Z72792.LNGUARD",
+    "load_library":  "Z72792.LOAD",
+    "source_pds":  "Z72792.SOURCE",
+    "rexx_pds":  "Z72792.LNGUARD.REXX",
+    "jcl_pds":  "Z72792.JCL",
+    "configured_at":  "2026-10-26T13:08:26.6938189+05:30",
+    "configured_by":  "r512r",
+    "machine":  "RITIKA",
+    "note":  "Portable z/OS environment configuration. No passwords or secrets are stored here."
+}
+

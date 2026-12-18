@@ -1,0 +1,60 @@
+{
+    "schemaVersion":  "1.0",
+    "member":  "3",
+    "status":  "PASS_WITH_BLOCKED_RECONCILIATION",
+    "validationStatus":  "PASS",
+    "inputs":  {
+                   "LoanMaster":  {
+                                      "rows":  169,
+                                      "valid":  169,
+                                      "rejected":  0
+                                  },
+                   "TransactionLedger":  {
+                                             "rows":  172,
+                                             "valid":  172,
+                                             "rejected":  0
+                                         },
+                   "RepaymentSchedule":  {
+                                             "rows":  5052,
+                                             "valid":  5052,
+                                             "rejected":  0
+                                         },
+                   "DisbursementExceptions":  {
+                                                  "rows":  331,
+                                                  "parsed":  0,
+                                                  "layoutStatus":  "BLOCKED_LAYOUT_UNDEFINED"
+                                              }
+               },
+    "inputSha256":  {
+                        "LoanMaster":  "9F59C7DE9EB9D2C03D48C3D3E2E2C33CB6378088D1B3D8885572900139F46C11",
+                        "TransactionLedger":  "1814FFC9C7D55F585DBE3D7C8CA4BC0E8F6415493696C494C5872CDCD0C06923",
+                        "RepaymentSchedule":  "4EE3308199879D5F00627CFE2699B1BB9338CF64847EF72805DE9AC334EDDCA0",
+                        "DisbursementExceptions":  "32B4F51E4794EAFD574ADCC91078CF0EBD8353E82DF3115D7C97CD168CAB5532"
+                    },
+    "validLoanRecords":  169,
+    "validTransactionRecords":  172,
+    "validScheduleRecords":  5052,
+    "exceptionCount":  0,
+    "financialReconciliation":  "BLOCKED_UNAPPROVED_TRANSACTION_SEMANTICS",
+    "disbursementExceptionLayout":  "BLOCKED_LAYOUT_UNDEFINED",
+    "ledgerControls":  [
+                           {
+                               "TransactionType":  "DISB",
+                               "Status":  "POSTED",
+                               "Count":  169,
+                               "TransactionAmt":  "358390000.00",
+                               "PrincipalAmt":  "358390000.00",
+                               "InterestAmt":  "0.00",
+                               "PenaltyAmt":  "0.00"
+                           },
+                           {
+                               "TransactionType":  "EMI",
+                               "Status":  "PARTIAL",
+                               "Count":  3,
+                               "TransactionAmt":  "264334.07",
+                               "PrincipalAmt":  "191580.00",
+                               "InterestAmt":  "72754.07",
+                               "PenaltyAmt":  "0.00"
+                           }
+                       ]
+}

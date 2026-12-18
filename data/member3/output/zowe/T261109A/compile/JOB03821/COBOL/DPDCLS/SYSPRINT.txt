@@ -1,0 +1,353 @@
+1PP 5655-EC6 IBM Enterprise COBOL for z/OS  6.5.0 P260922                 Date 11/09/2026  Time 12:20:40   Page     1
+0Options in effect:
+  NOADATA
+    ADV
+    AFP(NOVOLATILE)
+    QUOTE
+    ARCH(11)
+    ARITH(COMPAT)
+  NOAWO
+  NOBLOCK0
+    BUFSIZE(4096)
+  NOCICS
+    CODEPAGE(1140)
+  NOCOMPILE(S)
+    CONDCOMP(NOSKIPSRC)
+  NOCOPYLOC
+  NOCOPYRIGHT
+  NOCURRENCY
+    DATA(31)
+    DBCS
+  NODECK
+  NODEFINE
+  NODIAGTRUNC
+    DISPSIGN(COMPAT)
+  NODLL
+  NODUMP
+  NODYNAM
+  NOEXIT
+  NOEXPORTALL
+  NOFASTSRT
+    FLAG(I,I)
+  NOFLAGSTD
+    HGPR(PRESERVE)
+  NOINITCHECK
+  NOINITIAL
+    INLINE
+    INTDATE(ANSI)
+  NOINVDATA
+  NOJAVAIOP
+    LANGUAGE(EN)
+    LINECOUNT(60)
+  NOLIST
+    LP(32)
+  NOLSACHECK
+  NOMAP
+    MAXPCF(100000)
+  NOMDECK
+  NONAME
+    NSYMBOL(NATIONAL)
+  NONUMBER
+  NONUMCHECK
+    NUMPROC(NOPFD)
+    OBJECT
+  NOOFFSET
+    OPTIMIZE(0)
+    OUTDD(SYSOUT)
+  NOPARMCHECK
+    PGMNAME(COMPAT)
+    QUALIFY(COMPAT)
+1PP 5655-EC6 IBM Enterprise COBOL for z/OS  6.5.0 P260922                 Date 11/09/2026  Time 12:20:40   Page     2
+0   RENT
+    RMODE(AUTO)
+  NORULES
+  NOSERVICE
+    SEQUENCE
+    SMARTBIN(NONAMES)
+    SOURCE(DEC)
+    SPACE(1)
+  NOSQL
+    SQLCCSID
+  NOSQLIMS
+  NOSSRANGE
+  NOSTGOPT
+    SUPPRESS
+  NOTERM
+  NOTEST(NODWARF,NOSOURCE,NOSEPARATE)
+  NOTHREAD
+    TRUNC(STD)
+    TUNE(11)
+  NOVBREF
+    VLR(STANDARD)
+    VSAMOPENFS(COMPAT)
+  NOWORD
+    XMLPARSE(XMLSS)
+    XREF(FULL)
+    ZWB
+1PP 5655-EC6 IBM Enterprise COBOL for z/OS  6.5.0 P260922       DPDCLS    Date 11/09/2026  Time 12:20:40   Page     3
+   LineID  PL SL  ----+-*A-1-B--+----2----+----3----+----4----+----5----+----6----+----7-|--+----8 Map and Cross Reference
+0  000001                IDENTIFICATION DIVISION.
+   000002                PROGRAM-ID. DPDCLS.
+   000003                ENVIRONMENT DIVISION.
+   000004                INPUT-OUTPUT SECTION.
+   000005                FILE-CONTROL.
+   000006                    SELECT LOAN-IN ASSIGN TO LOANQ                                        20
+   000007                      ORGANIZATION IS SEQUENTIAL
+   000008                      FILE STATUS IS FS-LOAN.                                             29
+   000009                    SELECT ASOF-IN ASSIGN TO ASOF                                         22
+   000010                      ORGANIZATION IS SEQUENTIAL
+   000011                      FILE STATUS IS FS-ASOF.                                             30
+   000012                    SELECT NPA-IN ASSIGN TO NPACLR                                        24
+   000013                      ORGANIZATION IS SEQUENTIAL
+   000014                      FILE STATUS IS FS-NPA.                                              31
+   000015                    SELECT CLASS-OUT ASSIGN TO M4CLASS                                    26
+   000016                      ORGANIZATION IS SEQUENTIAL
+   000017                      FILE STATUS IS FS-OUT.                                              32
+   000018                DATA DIVISION.
+   000019                FILE SECTION.
+   000020                FD LOAN-IN RECORDING MODE IS F.
+   000021                01 REC-LOAN PIC X(512).
+   000022                FD ASOF-IN RECORDING MODE IS F.
+   000023                01 REC-ASOF PIC X(512).
+   000024                FD NPA-IN RECORDING MODE IS F.
+   000025                01 REC-NPA PIC X(512).
+   000026                FD CLASS-OUT RECORDING MODE IS F.
+   000027                01 REC-CLASS PIC X(512).
+   000028                WORKING-STORAGE SECTION.
+   000029                01 FS-LOAN PIC XX.
+   000030                01 FS-ASOF PIC XX.
+   000031                01 FS-NPA PIC XX.
+   000032                01 FS-OUT PIC XX.
+   000033                01 WS-EOF PIC X VALUE "N".
+   000034                01 WS-I PIC 9(4) COMP.
+   000035                01 WS-NPA-COUNT PIC 9(4) COMP VALUE 0.
+   000036                01 WS-LOAN-COUNT PIC 9(5) COMP VALUE 0.
+   000037                01 WS-FIELDS.
+   000038                   05 WS-F OCCURS 26 TIMES PIC X(80).
+   000039                01 WS-NPA-TABLE.
+   000040                   05 WS-NPA-ENTRY OCCURS 1000 TIMES.
+   000041                      10 WS-NPA-LOAN PIC X(10).
+   000042                      10 WS-NPA-CLEAR PIC X.
+   000043                      10 WS-NPA-VERSION PIC X(32).
+   000044                01 WS-ASOF-DATE PIC X(8).
+   000045                01 WS-DPD PIC 9(4).
+   000046                01 WS-PRIOR PIC X(3).
+   000047                01 WS-BAND PIC X(5).
+   000048                01 WS-CLASS PIC X(5).
+   000049                01 WS-STATUS PIC X(40).
+   000050                01 WS-LOAN-ID PIC X(10).
+   000051                01 WS-CURE-VERSION PIC X(32).
+   000052                01 WS-HIT PIC X.
+   000053                01 WS-OUT PIC X(512).
+   000054                PROCEDURE DIVISION.
+   000055                0000-MAIN.
+   000056                    OPEN INPUT ASOF-IN                                                    22
+   000057                    IF FS-ASOF NOT = "00"                                                 30
+1PP 5655-EC6 IBM Enterprise COBOL for z/OS  6.5.0 P260922       DPDCLS    Date 11/09/2026  Time 12:20:40   Page     4
+   LineID  PL SL  ----+-*A-1-B--+----2----+----3----+----4----+----5----+----6----+----7-|--+----8 Map and Cross Reference
+0  000058      1                 DISPLAY "DPDCLS: ASOF OPEN FAILED " FS-ASOF                       30
+   000059      1                 MOVE 8 TO RETURN-CODE                                             IMP IMP
+   000060      1                 GOBACK
+   000061                    END-IF
+   000062                    READ ASOF-IN                                                          22
+   000063                      AT END
+   000064      1                 DISPLAY "DPDCLS: ASOF IS EMPTY"
+   000065      1                 MOVE 8 TO RETURN-CODE                                             IMP IMP
+   000066      1                 GOBACK
+   000067                      NOT AT END
+   000068      1                 MOVE REC-ASOF(1:8) TO WS-ASOF-DATE                                23 44
+   000069                    END-READ
+   000070                    CLOSE ASOF-IN                                                         22
+   000071                    IF WS-ASOF-DATE IS NOT NUMERIC                                        44
+   000072      1                 DISPLAY "DPDCLS: ASOF MUST BE YYYYMMDD"
+   000073      1                 MOVE 8 TO RETURN-CODE                                             IMP IMP
+   000074      1                 GOBACK
+   000075                    END-IF
+   000076                    OPEN INPUT NPA-IN                                                     24
+   000077                    IF FS-NPA NOT = "00"                                                  31
+   000078      1                 DISPLAY "DPDCLS: NPACLR OPEN FAILED " FS-NPA                      31
+   000079      1                 MOVE 8 TO RETURN-CODE                                             IMP IMP
+   000080      1                 GOBACK
+   000081                    END-IF
+   000082                    PERFORM 1000-READ-NPA-CLEARANCE                                       110
+   000083                    CLOSE NPA-IN                                                          24
+   000084                    OPEN INPUT LOAN-IN                                                    20
+   000085                    IF FS-LOAN NOT = "00"                                                 29
+   000086      1                 DISPLAY "DPDCLS: LOANQ OPEN FAILED " FS-LOAN                      29
+   000087      1                 MOVE 8 TO RETURN-CODE                                             IMP IMP
+   000088      1                 GOBACK
+   000089                    END-IF
+   000090                    OPEN OUTPUT CLASS-OUT                                                 26
+   000091                    IF FS-OUT NOT = "00"                                                  32
+   000092      1                 DISPLAY "DPDCLS: M4CLASS OPEN FAILED " FS-OUT                     32
+   000093      1                 MOVE 8 TO RETURN-CODE                                             IMP IMP
+   000094      1                 GOBACK
+   000095                    END-IF
+   000096                    MOVE "N" TO WS-EOF                                                    33
+   000097                    PERFORM UNTIL WS-EOF = "Y"                                            33
+   000098      1               READ LOAN-IN                                                        20
+   000099      2                 AT END MOVE "Y" TO WS-EOF                                         33
+   000100      1                 NOT AT END
+   000101      2                   IF REC-LOAN NOT = SPACES                                        21 IMP
+   000102      3                     PERFORM 2000-CLASSIFY-LOAN                                    131
+   000103      2                   END-IF
+   000104      1               END-READ
+   000105                    END-PERFORM
+   000106                    CLOSE LOAN-IN CLASS-OUT                                               20 26
+   000107                    DISPLAY "DPDCLS CLASSIFIED LOANS=" WS-LOAN-COUNT                      36
+   000108                    MOVE 0 TO RETURN-CODE                                                 IMP IMP
+   000109                    GOBACK.
+   000110                1000-READ-NPA-CLEARANCE.
+   000111                    MOVE "N" TO WS-EOF                                                    33
+   000112                    PERFORM UNTIL WS-EOF = "Y"                                            33
+   000113      1               READ NPA-IN                                                         24
+   000114      2                 AT END MOVE "Y" TO WS-EOF                                         33
+1PP 5655-EC6 IBM Enterprise COBOL for z/OS  6.5.0 P260922       DPDCLS    Date 11/09/2026  Time 12:20:40   Page     5
+   LineID  PL SL  ----+-*A-1-B--+----2----+----3----+----4----+----5----+----6----+----7-|--+----8 Map and Cross Reference
+0  000115      1                 NOT AT END
+   000116      2                   IF REC-NPA NOT = SPACES                                         25 IMP
+   000117      3                     IF WS-NPA-COUNT >= 1000                                       35
+   000118      4                       DISPLAY "DPDCLS: TOO MANY CLEARANCE ROWS"
+   000119      4                       MOVE 8 TO RETURN-CODE                                       IMP IMP
+   000120      4                       STOP RUN
+   000121      3                     END-IF
+   000122      3                     ADD 1 TO WS-NPA-COUNT                                         35
+   000123      3                     UNSTRING REC-NPA DELIMITED BY "|"                             25
+   000124      3                       INTO WS-NPA-LOAN(WS-NPA-COUNT)                              41 35
+   000125      3                            WS-NPA-CLEAR(WS-NPA-COUNT)                             42 35
+   000126      3                            WS-NPA-VERSION(WS-NPA-COUNT)                           43 35
+   000127      3                     END-UNSTRING
+   000128      2                   END-IF
+   000129      1               END-READ
+   000130                    END-PERFORM.
+   000131                2000-CLASSIFY-LOAN.
+   000132                    MOVE SPACES TO WS-FIELDS                                              IMP 37
+   000133                    UNSTRING REC-LOAN DELIMITED BY "|"                                    21
+   000134                      INTO WS-F(1) WS-F(2) WS-F(3) WS-F(4)                                38 38 38 38
+   000135                           WS-F(5) WS-F(6) WS-F(7) WS-F(8)                                38 38 38 38
+   000136                           WS-F(9) WS-F(10) WS-F(11) WS-F(12)                             38 38 38 38
+   000137                           WS-F(13) WS-F(14) WS-F(15) WS-F(16)                            38 38 38 38
+   000138                           WS-F(17) WS-F(18) WS-F(19) WS-F(20)                            38 38 38 38
+   000139                           WS-F(21) WS-F(22) WS-F(23) WS-F(24)                            38 38 38 38
+   000140                           WS-F(25) WS-F(26)                                              38 38
+   000141                    END-UNSTRING
+   000142                    MOVE WS-F(1)(1:10) TO WS-LOAN-ID                                      38 50
+   000143                    IF WS-F(23)(1:4) IS NOT NUMERIC                                       38
+   000144      1                 DISPLAY "DPDCLS: INVALID DPD FOR " WS-LOAN-ID                     50
+   000145      1                 MOVE 4 TO RETURN-CODE                                             IMP IMP
+   000146      1                 EXIT PARAGRAPH
+   000147                    END-IF
+   000148                    MOVE WS-F(23)(1:4) TO WS-DPD                                          38 45
+   000149                    MOVE WS-F(24)(1:3) TO WS-PRIOR                                        38 46
+   000150                    MOVE WS-PRIOR TO WS-CLASS                                             46 48
+   000151                    MOVE SPACES TO WS-STATUS WS-CURE-VERSION                              IMP 49 51
+   000152                    EVALUATE TRUE
+   000153      1               WHEN WS-DPD = 0 MOVE "STD" TO WS-BAND                               45 47
+   000154      1               WHEN WS-DPD <= 30 MOVE "SMA-0" TO WS-BAND                           45 47
+   000155      1               WHEN WS-DPD <= 60 MOVE "SMA-1" TO WS-BAND                           45 47
+   000156      1               WHEN WS-DPD <= 90 MOVE "SMA-2" TO WS-BAND                           45 47
+   000157      1               WHEN OTHER MOVE "NPA" TO WS-BAND                                    47
+   000158                    END-EVALUATE
+   000159                    MOVE WS-BAND TO WS-CLASS                                              47 48
+   000160                    MOVE "DPD_FROM_MEMBER2_MASTER" TO WS-STATUS                           49
+   000161                    IF WS-PRIOR = "NPA" AND WS-BAND NOT = "NPA"                           46 47
+   000162      1               MOVE "N" TO WS-HIT                                                  52
+   000163      1               PERFORM VARYING WS-I FROM 1 BY 1                                    34
+   000164      1                 UNTIL WS-I > WS-NPA-COUNT                                         34 35
+   000165      2                   IF WS-NPA-LOAN(WS-I) = WS-LOAN-ID AND                           41 34 50
+   000166      2                      WS-NPA-CLEAR(WS-I) = "Y"                                     42 34
+   000167      3                     MOVE "Y" TO WS-HIT                                            52
+   000168      3                     MOVE WS-NPA-VERSION(WS-I) TO WS-CURE-VERSION                  43 34 51
+   000169      3                     EXIT PERFORM
+   000170      2                   END-IF
+   000171      1               END-PERFORM
+1PP 5655-EC6 IBM Enterprise COBOL for z/OS  6.5.0 P260922       DPDCLS    Date 11/09/2026  Time 12:20:40   Page     6
+   LineID  PL SL  ----+-*A-1-B--+----2----+----3----+----4----+----5----+----6----+----7-|--+----8 Map and Cross Reference
+0  000172      1               IF WS-HIT = "N"                                                     52
+   000173      2                 MOVE "NPA" TO WS-CLASS                                            48
+   000174      2                 MOVE "NPA_RETAINED_NO_CLEARANCE" TO WS-STATUS                     49
+   000175      1               ELSE
+   000176      2                 MOVE "NPA_CURE_ATTESTED" TO WS-STATUS                             49
+   000177      1               END-IF
+   000178                    END-IF
+   000179                    MOVE SPACES TO WS-OUT                                                 IMP 53
+   000180                    STRING FUNCTION TRIM(WS-LOAN-ID) "|"                                  IFN 50
+   000181                      WS-ASOF-DATE "|" WS-F(23)(1:4) "|"                                  44 38
+   000182                      FUNCTION TRIM(WS-BAND) "|"                                          IFN 47
+   000183                      FUNCTION TRIM(WS-PRIOR) "|"                                         IFN 46
+   000184                      FUNCTION TRIM(WS-CLASS) "|"                                         IFN 48
+   000185                      FUNCTION TRIM(WS-STATUS) "|"                                        IFN 49
+   000186                      FUNCTION TRIM(WS-CURE-VERSION)                                      IFN 51
+   000187                      DELIMITED BY SIZE INTO WS-OUT                                       53
+   000188                    END-STRING
+   000189                    MOVE WS-OUT TO REC-CLASS                                              53 27
+   000190                    WRITE REC-CLASS                                                       27
+   000191                    ADD 1 TO WS-LOAN-COUNT.                                               36
+1PP 5655-EC6 IBM Enterprise COBOL for z/OS  6.5.0 P260922       DPDCLS    Date 11/09/2026  Time 12:20:40   Page     7
+0An "M" preceding a data-name reference indicates that the data-name is modified by this reference.
+
+  Defined   Cross-reference of data names   References
+
+       22   ASOF-IN. . . . . . . . . . . .  9 56 62 70
+       26   CLASS-OUT. . . . . . . . . . .  15 90 106
+       30   FS-ASOF. . . . . . . . . . . .  11 57 58
+       29   FS-LOAN. . . . . . . . . . . .  8 85 86
+       31   FS-NPA . . . . . . . . . . . .  14 77 78
+       32   FS-OUT . . . . . . . . . . . .  17 91 92
+       20   LOAN-IN. . . . . . . . . . . .  6 84 98 106
+       24   NPA-IN . . . . . . . . . . . .  12 76 83 113
+       23   REC-ASOF . . . . . . . . . . .  68
+       27   REC-CLASS. . . . . . . . . . .  M189 190
+       21   REC-LOAN . . . . . . . . . . .  101 133
+       25   REC-NPA. . . . . . . . . . . .  116 123
+        0   RETURN-CODE. . . . . . . . . .  59 M59 65 M65 73 M73 79 M79 87 M87 93 M93 108 M108 119 M119 145 M145
+       44   WS-ASOF-DATE . . . . . . . . .  M68 71 181
+       47   WS-BAND. . . . . . . . . . . .  M153 M154 M155 M156 M157 159 161 182
+       48   WS-CLASS . . . . . . . . . . .  M150 M159 M173 184
+       51   WS-CURE-VERSION. . . . . . . .  M151 M168 186
+       45   WS-DPD . . . . . . . . . . . .  M148 153 154 155 156
+       33   WS-EOF . . . . . . . . . . . .  M96 97 M99 M111 112 M114
+       38   WS-F . . . . . . . . . . . . .  M134 M134 M134 M134 M135 M135 M135 M135 M136 M136 M136 M136 M137 M137 M137 M137
+                                            M138 M138 M138 M138 M139 M139 M139 M139 M140 M140 142 143 148 149 181
+       37   WS-FIELDS. . . . . . . . . . .  M132
+       52   WS-HIT . . . . . . . . . . . .  M162 M167 172
+       34   WS-I . . . . . . . . . . . . .  M163 164 165 166 168
+       36   WS-LOAN-COUNT. . . . . . . . .  107 M191
+       50   WS-LOAN-ID . . . . . . . . . .  M142 144 165 180
+       42   WS-NPA-CLEAR . . . . . . . . .  M125 166
+       35   WS-NPA-COUNT . . . . . . . . .  117 M122 124 125 126 164
+       40   WS-NPA-ENTRY
+       41   WS-NPA-LOAN. . . . . . . . . .  M124 165
+       39   WS-NPA-TABLE
+       43   WS-NPA-VERSION . . . . . . . .  M126 168
+       53   WS-OUT . . . . . . . . . . . .  M179 M187 189
+       46   WS-PRIOR . . . . . . . . . . .  M149 150 161 183
+       49   WS-STATUS. . . . . . . . . . .  M151 M160 M174 M176 185
+1PP 5655-EC6 IBM Enterprise COBOL for z/OS  6.5.0 P260922       DPDCLS    Date 11/09/2026  Time 12:20:40   Page     8
+0Context usage is indicated by the letter preceding a procedure-name reference.
+ These letters and their meanings are:
+     A = ALTER (procedure-name)
+     D = GO TO (procedure-name) DEPENDING ON
+     E = End of range of (PERFORM) through (procedure-name)
+     G = GO TO (procedure-name)
+     P = PERFORM (procedure-name)
+     T = (ALTER) TO PROCEED TO (procedure-name)
+     U = USE FOR DEBUGGING (procedure-name)
+
+  Defined   Cross-reference of procedures   References
+
+       55   0000-MAIN
+      110   1000-READ-NPA-CLEARANCE. . . .  P82
+      131   2000-CLASSIFY-LOAN . . . . . .  P102
+1PP 5655-EC6 IBM Enterprise COBOL for z/OS  6.5.0 P260922       DPDCLS    Date 11/09/2026  Time 12:20:40   Page     9
+0 Defined   Cross-reference of programs     References
+
+        2   DPDCLS
+-* Statistics for COBOL program DPDCLS:
+ *    Source records = 191
+ *    Data Division statements = 29
+ *    Procedure Division statements = 88
+ *    Generated COBOL statements = 0
+ *    Program complexity factor = 89
+0End of compilation 1,  program DPDCLS,  no statements flagged.
+0Return code 0

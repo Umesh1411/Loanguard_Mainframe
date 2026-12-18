@@ -1,0 +1,11 @@
+{
+  "zowe_user_id": "Z72797",
+  "shared_hlq": "Z72797",
+  "dsn_prefix": "Z72797.LNGUARD",
+  "shared_prefix": "Z72797.LNGUARD",
+  "load_library": "Z72797.LOAD",
+  "source_pds": "Z72797.SOURCE",
+  "rexx_pds": "Z72797.LNGUARD.REXX",
+  "jcl_pds": "Z72797.JCL",
+  "note": "Example template. Copy to user-config.json or run Configure-ZoweEnvironment.ps1. DO NOT STORE PASSWORDS OR SECRETS."
+}

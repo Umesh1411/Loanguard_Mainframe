@@ -1,0 +1,178 @@
+{
+    "executedAt":  "2026-11-13T01:49:16.0719348+05:30",
+    "passed":  33,
+    "failed":  0,
+    "status":  "PASS",
+    "testResults":  [
+                        {
+                            "Test":  "M3 baseline loan count",
+                            "Result":  "PASS",
+                            "Detail":  "found=169"
+                        },
+                        {
+                            "Test":  "M3 baseline transaction count",
+                            "Result":  "PASS",
+                            "Detail":  "found=172"
+                        },
+                        {
+                            "Test":  "M3 baseline schedule count",
+                            "Result":  "PASS",
+                            "Detail":  "found=5052"
+                        },
+                        {
+                            "Test":  "M3 baseline disbursement exception count",
+                            "Result":  "PASS",
+                            "Detail":  "found=331"
+                        },
+                        {
+                            "Test":  "M3 baseline data quality",
+                            "Result":  "PASS",
+                            "Detail":  "status=PASS; exceptions=0"
+                        },
+                        {
+                            "Test":  "M3 financial reconciliation is not guessed",
+                            "Result":  "PASS",
+                            "Detail":  "BLOCKED_UNAPPROVED_TRANSACTION_SEMANTICS"
+                        },
+                        {
+                            "Test":  "M3 groups ledger controls without filtering statuses",
+                            "Result":  "PASS",
+                            "Detail":  "169 DISB/POSTED; 3 EMI/PARTIAL."
+                        },
+                        {
+                            "Test":  "M3 deterministic rerun",
+                            "Result":  "PASS",
+                            "Detail":  "Business output CSV hashes must remain stable."
+                        },
+                        {
+                            "Test":  "M4 consumes only validated M3 loan records",
+                            "Result":  "PASS",
+                            "Detail":  "found=169"
+                        },
+                        {
+                            "Test":  "M4 blocks unavailable production policies",
+                            "Result":  "PASS",
+                            "Detail":  "status=PASS_WITH_BLOCKED_POLICIES"
+                        },
+                        {
+                            "Test":  "M4 does not invent EWS scores",
+                            "Result":  "PASS",
+                            "Detail":  "found=0"
+                        },
+                        {
+                            "Test":  "M3/M4 deterministic full local rerun",
+                            "Result":  "PASS",
+                            "Detail":  "All business outputs have stable hashes."
+                        },
+                        {
+                            "Test":  "M4 DPD band boundaries",
+                            "Result":  "PASS",
+                            "Detail":  "0, 1, 30, 31, 60, 61, 90, 91"
+                        },
+                        {
+                            "Test":  "M4 rejects negative DPD",
+                            "Result":  "PASS",
+                            "Detail":  ""
+                        },
+                        {
+                            "Test":  "M4 EWS score-band boundaries",
+                            "Result":  "PASS",
+                            "Detail":  "34, 35, 59, 60, 61"
+                        },
+                        {
+                            "Test":  "M4 accepts configured alert transition",
+                            "Result":  "PASS",
+                            "Detail":  ""
+                        },
+                        {
+                            "Test":  "M4 rejects unconfigured alert transition",
+                            "Result":  "PASS",
+                            "Detail":  ""
+                        },
+                        {
+                            "Test":  "M3 detects both duplicate loan rows",
+                            "Result":  "PASS",
+                            "Detail":  "found=2"
+                        },
+                        {
+                            "Test":  "M3 detects both duplicate transaction rows",
+                            "Result":  "PASS",
+                            "Detail":  "found=2"
+                        },
+                        {
+                            "Test":  "M3 detects orphan transaction loan reference",
+                            "Result":  "PASS",
+                            "Detail":  "found=1"
+                        },
+                        {
+                            "Test":  "M3 detects orphan schedule loan reference",
+                            "Result":  "PASS",
+                            "Detail":  "found=1"
+                        },
+                        {
+                            "Test":  "M3 rejects malformed transaction amount",
+                            "Result":  "PASS",
+                            "Detail":  "found=1"
+                        },
+                        {
+                            "Test":  "M3 detects duplicate loan/installment schedule keys",
+                            "Result":  "PASS",
+                            "Detail":  "found=2"
+                        },
+                        {
+                            "Test":  "M3 rejects missing required input before output creation",
+                            "Result":  "PASS",
+                            "Detail":  ""
+                        },
+                        {
+                            "Test":  "M3 rejects invalid calendar dates",
+                            "Result":  "PASS",
+                            "Detail":  "found=1"
+                        },
+                        {
+                            "Test":  "M3 rejects unexpected record field counts",
+                            "Result":  "PASS",
+                            "Detail":  "found=1"
+                        },
+                        {
+                            "Test":  "M3 distinguishes empty required inputs from missing inputs",
+                            "Result":  "PASS",
+                            "Detail":  "found=1"
+                        },
+                        {
+                            "Test":  "M4 retains NPA when cure evidence is absent",
+                            "Result":  "PASS",
+                            "Detail":  ""
+                        },
+                        {
+                            "Test":  "M4 permits downgrade only with explicit clearance attestation",
+                            "Result":  "PASS",
+                            "Detail":  ""
+                        },
+                        {
+                            "Test":  "M4 computes provisions only from an explicit test policy",
+                            "Result":  "PASS",
+                            "Detail":  "Test-only policy; not an approved production policy."
+                        },
+                        {
+                            "Test":  "M4 bands a supplied, versioned EWS score",
+                            "Result":  "PASS",
+                            "Detail":  ""
+                        },
+                        {
+                            "Test":  "M4 audits configured alert transitions",
+                            "Result":  "PASS",
+                            "Detail":  ""
+                        },
+                        {
+                            "Test":  "Member 2 input files remain unchanged",
+                            "Result":  "PASS",
+                            "Detail":  ""
+                        }
+                    ],
+    "productionGates":  [
+                            "Member 3 financial reconciliation remains blocked pending approved transaction semantics.",
+                            "Member 4 production provisioning, EWS scoring, NPA cure policy, and alert persistence remain policy-gated.",
+                            "No z/OS job was submitted; physical dataset layouts and isolated deployment targets remain unverified."
+                        ]
+}

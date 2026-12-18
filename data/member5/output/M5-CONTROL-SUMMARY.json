@@ -1,0 +1,38 @@
+{
+    "schemaVersion":  "1.0",
+    "member":  "5",
+    "status":  "INTERIM_BLOCKED",
+    "productionGateStatus":  "BLOCKED",
+    "asOfDate":  "2026-11-04",
+    "member3ValidationStatus":  "PASS",
+    "member3FinancialReconciliation":  "BLOCKED_UNAPPROVED_TRANSACTION_SEMANTICS",
+    "disbursementExceptionLayout":  "BLOCKED_LAYOUT_UNDEFINED",
+    "counts":  {
+                   "M3Exceptions":  0,
+                   "M4EwsRows":  0,
+                   "M4AlertRows":  0,
+                   "M4Exceptions":  0,
+                   "M4Classifications":  169,
+                   "M3LoanQuality":  169,
+                   "M4ProvisionRows":  169
+               },
+    "controlExceptionCount":  0,
+    "controlExceptions":  [
+
+                          ],
+    "blockedGateCount":  8,
+    "blockedGates":  [
+                         "Member 3 financial reconciliation: BLOCKED_UNAPPROVED_TRANSACTION_SEMANTICS",
+                         "Member 3 disbursement exception interpretation: BLOCKED_LAYOUT_UNDEFINED",
+                         "Provision policy is missing or does not define this asset class.",
+                         "EWS score generation is blocked: the approved indicator set/weights are unavailable and no externally approved scores were supplied.",
+                         "Alert transitions are blocked: approved transition rules, error convention, and event history were not supplied.",
+                         "Member 4 provision rows are present but policy-blocked.",
+                         "No approved EWS scores are available.",
+                         "No alert events or persistent alert state are available."
+                     ],
+    "member2InputsModified":  false,
+    "localTests":  "See data/member4/output/M3-M4-TEST-EVIDENCE.json and data/member5/output/M5-TEST-EVIDENCE.json; local tests are not a z/OS result.",
+    "mainframeEvidence":  "See data/member3/output/zowe/T261109A/ and data/member5/output/zowe/.",
+    "alertPersistence":  "NOT_VERIFIED"
+}
